@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DMV farmers markets</title>
-<meta name="claude:search" content="An interactive map and calendar of farmers markets in Washington DC, suburban Maryland and Northern Virginia. Pick a day to see which markets are open and their hours, filter by state, year-round markets or SNAP, find the markets nearest you on a street map, and browse every market's season on a year timeline. A market finder and schedule in deep green with tomato-red markers.">
-<meta name="description" content="Map and calendar of 70 farmers markets in DC, Maryland and Northern Virginia. See which markets are open any day, their hours and seasons, and which run year-round.">
+<title>DMV farmers markets map &amp; calendar: DC, MD and VA hours</title>
+<meta name="claude:search" content="An interactive map and calendar of farmers markets in Washington DC, suburban Maryland and Northern Virginia. Pick a day to see which markets are open and their hours, filter by state, year-round markets or SNAP, find the nearest markets on a street map, and browse a directory, season timeline and common questions. A market finder and schedule in deep green with tomato-red markers.">
+<meta name="description" content="Map and calendar of {{N}} farmers markets in DC, Maryland and Northern Virginia: which are open any day, their hours, seasons and SNAP.">
 <link rel="canonical" href="https://dmvfarmersmarkets.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DMV farmers markets">
 <meta property="og:url" content="https://dmvfarmersmarkets.com/">
 <meta property="og:title" content="DMV farmers markets: map and calendar">
-<meta property="og:description" content="When and where to buy from local farms in DC, Maryland and Northern Virginia. 70 markets, with hours, seasons and which are open today.">
+<meta property="og:description" content="When and where to buy from local farms in DC, Maryland and Northern Virginia. {{N}} markets, with hours, seasons and which are open today.">
 <meta property="og:image" content="https://dmvfarmersmarkets.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -154,6 +154,19 @@ label.ck input{width:20px;height:20px;accent-color:var(--acc)}
 .trk.yr i{background:var(--acc)}
 .trk .now{position:absolute;top:0;bottom:0;width:2px;background:var(--sq)}
 .st-h{grid-column:1/-1;font:700 20px/1.2 "Zilla Slab",serif;padding:22px 0 8px}
+#directory h3{font:700 22px/1.2 "Zilla Slab",serif;margin:28px 0 10px}
+#directory h3 span{font:400 15px "Public Sans",sans-serif;color:var(--mut);margin-left:6px}
+#directory .intro,#about p{color:var(--mut);max-width:70ch}
+ul.dir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}
+ul.dir li{padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+ul.dir a{font-weight:700;font-size:16px}
+ul.dir span{display:block;color:var(--mut)}
+ul.dir .tg{color:var(--ink);font-size:14px;font-weight:600}
+#faq{background:var(--soft)}
+.faq{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:8px 40px;margin-top:8px}
+.qa h3{font:700 21px/1.25 "Zilla Slab",serif;margin:18px 0 6px}
+.qa p{margin:0 0 8px;max-width:70ch}
+#about p{color:var(--ink)}
 footer{background:var(--band);color:var(--bink);font-size:15px}
 footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
 @media(max-width:860px){#map{height:60vh;min-height:340px}.calg{grid-template-columns:minmax(0,1fr)}}
@@ -168,6 +181,7 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
 @media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}.m3,.day span i{display:none}.tl{grid-template-columns:minmax(0,1fr)}.tl .hd{grid-column:1}.row>button{padding-bottom:2px}.trk{border-top:0;min-height:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
+<!--JSONLD-->
 </head>
 <body>
 <header class="band">
@@ -185,7 +199,7 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
  <div class="wrap">
   <div class="week" id="week" aria-label="Next seven days"></div>
   <div class="dayh">
-   <div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div>
+   <div><h2 id="dtitle">Markets open today</h2><div class="sub" id="dsub"></div></div>
    <button id="ftog" type="button" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<em id="fcount" hidden></em></button>
   </div>
   <div class="filters" id="filters" hidden>
@@ -204,7 +218,7 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
 <section class="band" id="cal">
  <div class="wrap calg">
   <div>
-   <div class="calh"><button id="prev" aria-label="Previous month">‹</button><h2 id="mtitle"></h2><button id="next" aria-label="Next month">›</button></div>
+   <div class="calh"><button id="prev" aria-label="Previous month">‹</button><h2 id="mtitle">Market calendar</h2><button id="next" aria-label="Next month">›</button></div>
    <div class="grid" id="grid"></div>
   </div>
   <div class="bars" id="bars"></div>
@@ -219,10 +233,34 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
  </div>
 </section>
 
+<section class="band" id="directory">
+ <div class="wrap">
+  <h2>Market directory</h2>
+  <p class="intro">All {{N}} farmers markets in DC, Maryland and Northern Virginia with their days, hours and seasons. Each name opens a page with the address, directions and nearby markets.</p>
+  <!--DIRECTORY-->
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2>Common questions</h2>
+  <div class="faq"><!--FAQ--></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="wrap">
+  <h2>About this site</h2>
+  <p>DMV farmers markets is an independent map and calendar of {{N}} farmers markets in Washington DC, suburban Maryland and Northern Virginia. It brings every market's days, hours and season into one place, so you can see what's open on any day of the year.</p>
+  <p>Schedules for the {{YEAR}} season come from market and operator websites, Fairfax County and Montgomery County listings, and the DC Health farmers market guide. Every market page links to the page its schedule came from. Last updated <time datetime="{{UPDATED_ISO}}">{{UPDATED}}</time>.</p>
+ </div>
+</section>
+
 <nav class="tabs" aria-label="Sections"><a href="#finder" data-s="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a><a href="#map" data-s="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Map</a><a href="#cal" data-s="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</a><a href="#all" data-s="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Markets</a></nav>
 <footer class="band">
  <div class="wrap">
   <p id="srcnote"></p>
+  <p>Last updated {{UPDATED}}.</p>
   <p>Holiday closures, weather cancellations and one-off date changes aren't shown, so check the market's own site before you go. Each market's popup links to its website and the page its schedule came from.</p>
   <p>Street map &copy; OpenStreetMap contributors. Where street tiles can't load, the map falls back to US Census county boundaries with highways and the Potomac from Natural Earth.</p>
  </div>
@@ -305,7 +343,7 @@ function pop(m){
  (m.note?'<p>'+esc(m.note)+'</p>':'')+(m.confidence!=='high'?'<p><i>Hours or season dates only partly confirmed; check before you go.</i></p>':'')+
  '<p>'+esc(m.address)+(m.snap?' · Accepts SNAP':'')+'</p>'+
  '<div class="links">'+(url(m.url)?'<a href="'+url(m.url)+'" target="_blank" rel="noopener">Website</a>':'')+
- '<a href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lng+'" target="_blank" rel="noopener">Directions</a>'+
+ '<a href="'+url(m.page)+'" target="_blank" rel="noopener">Market page</a>'+'<a href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lng+'" target="_blank" rel="noopener">Directions</a>'+
  (url(m.source)&&m.source!==m.url?'<a href="'+url(m.source)+'" target="_blank" rel="noopener">Schedule source</a>':'')+'</div></div>';
 }
 function select(id,fly){
@@ -394,6 +432,8 @@ $('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();al
 for(const k of ['yr','snap','hide']){const el=$('#'+k);el.checked=st[k];el.addEventListener('change',()=>{st[k]=el.checked;save();all()})}
 $('#srcnote').textContent=window.DATA_NOTE||'';
 paintStates();stats();all();
+const deep=()=>{const h=location.hash.slice(1);if(!h.startsWith('m-'))return;const m=M.find(x=>x.slug===h.slice(2));if(!m)return;$('#map').scrollIntoView({block:'center'});setTimeout(()=>select(m.id,true),200)};
+deep();addEventListener('hashchange',deep);
 new ResizeObserver(()=>map.invalidateSize()).observe($('#map'));
 }
 </script>

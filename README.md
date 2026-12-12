@@ -8,13 +8,17 @@ Pick a day to see which markets are open and when. Filter by state, by name or t
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The built site: one self-contained page you can host anywhere, such as GitHub Pages. |
-| `src/index.html` | Page template. The `/*DATA*/` marker is where the data goes. |
+| `index.html` | Built homepage: the map and calendar app, plus a pre-rendered market directory, FAQ and JSON-LD so crawlers that don't run JavaScript can read everything. |
+| `markets/<slug>/index.html` | Built page for each market: hours table, address, directions, schedule source, nearby markets, LocalBusiness and BreadcrumbList JSON-LD. |
+| `sitemap.xml` | Built list of the homepage and every market page. |
+| `src/index.html` | Homepage template. `build.js` fills `/*DATA*/`, `<!--JSONLD-->`, `<!--DIRECTORY-->`, `<!--FAQ-->` and the `{{N}}`, `{{YR}}`, `{{UPDATED}}` placeholders. |
 | `data/markets.json` | Market data: name, location, sessions, season, SNAP, links, confidence. |
+| `data/site.json` | Site URL, last-updated date (shown on the site and used in the sitemap) and season year. |
 | `data/geo.json` | Fallback map shapes: county boundaries (US Census), highways and the Potomac (Natural Earth). Shown when OpenStreetMap tiles can't load, as inside a claude.ai artifact. |
 | `data/note.txt` | The data-source line shown in the footer. |
+| `robots.txt`, `_headers`, `.assetsignore` | Crawl rules and sitemap pointer; `noindex` for `README.md` and `data/`, plus HSTS; files Cloudflare shouldn't serve (Workers static assets only). |
 | `favicon.svg`, `apple-touch-icon.png` | Carrot icon. The SVG is also inlined in `src/index.html`; the PNG is the iPhone home-screen icon. |
-| `build.js` | Puts the data into the template and writes `index.html`. |
+| `build.js` | Builds `index.html`, the market pages and `sitemap.xml` from `src/` and `data/`. |
 
 ## Editing data
 
@@ -31,7 +35,7 @@ Each market has one or more `sessions`:
 
 `confidence` is `high`, `medium` or `low`. The page shows a "check before you go" note on any market that isn't `high`.
 
-Rebuild after editing:
+After editing, set `updated` in `data/site.json` to today's date, then rebuild:
 
 ```sh
 node build.js
@@ -41,7 +45,7 @@ There are no dependencies. The page loads Leaflet and Google Fonts from CDNs.
 
 ## Hosting
 
-The site is live at https://dmvfarmersmarkets.com/ on Cloudflare, which serves the repo's files as they are committed. Always commit the rebuilt `index.html`.
+The site is live at https://dmvfarmersmarkets.com/ on Cloudflare, which serves the repo's files as they are committed. Always commit the rebuilt `index.html`, `markets/` and `sitemap.xml`.
 
 `.github/workflows/pages.yml` also publishes a copy to GitHub Pages on every push to `main`. Its `<link rel="canonical">` points search engines to the main domain.
 

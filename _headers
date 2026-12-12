@@ -1,0 +1,8 @@
+/README.md
+  X-Robots-Tag: noindex
+
+/data/*
+  X-Robots-Tag: noindex
+
+/*
+  Strict-Transport-Security: max-age=31536000
