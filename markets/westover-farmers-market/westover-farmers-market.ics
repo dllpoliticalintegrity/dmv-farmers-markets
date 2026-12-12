@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Westover Farmers Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:westover-farmers-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261213T080000
+DTEND;TZID=America/New_York:20261213T120000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Westover Farmers Market
+LOCATION:1644 N McKinley Rd\, Arlington\, VA 22205
+GEO:38.8864;-77.1421
+URL:https://dmvfarmersmarkets.com/markets/westover-farmers-market/
+DESCRIPTION:Sundays 8am–12pm (year-round). Holiday closures and weather 
+ cancellations aren't included\; check https://field2table.org/markets/wes
+ tover-farmers-market/ before you go. https://dmvfarmersmarkets.com/market
+ s/westover-farmers-market/
+END:VEVENT
+END:VCALENDAR

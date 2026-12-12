@@ -1,5 +1,5 @@
 // Builds the site from data/ and src/:
-//   index.html               homepage (app + pre-rendered directory, FAQ and JSON-LD)
+//   index.html               homepage (app + pre-rendered directory and JSON-LD)
 //   markets/<slug>/index.html one static page per market
 //   sitemap.xml
 // Run: node build.js   (no dependencies)
@@ -9,6 +9,7 @@ const read = f => fs.readFileSync(p(f), 'utf8');
 const SITE = JSON.parse(read('data/site.json'));      // { url, updated, seasonYear }
 const markets = JSON.parse(read('data/markets.json'));
 const geo = JSON.parse(read('data/geo.json'));
+const produce = JSON.parse(read('data/produce.json'));
 const note = fs.existsSync(p('data/note.txt')) ? read('data/note.txt').trim() : '';
 const BASE = SITE.url.replace(/\/$/, '');
 
@@ -22,6 +23,7 @@ const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').r
 const t12 = t => { let [h, mi] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mi ? ':' + String(mi).padStart(2, '0') : '') + ap; };
 const span = s => t12(s.start) + '–' + t12(s.end);
 const mdl = s => { const [a, b] = s.split('-').map(Number); return MONL[a - 1].slice(0, 3) + ' ' + b; };
+const pmdNum = s => { const [a, b] = s.split('-').map(Number); return a * 100 + b; };
 const yearRoundSession = s => s.from === '01-01' && s.to === '12-31';
 const season = s => yearRoundSession(s) ? 'Year-round' : mdl(s.from) + '–' + mdl(s.to);
 const dayOrder = (a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day) || a.from.localeCompare(b.from);
@@ -48,61 +50,69 @@ const marketLD = m => Object.assign({
   openingHoursSpecification: hoursSpec(m), image: BASE + '/og.png'
 }, m.url ? { sameAs: [m.url] } : {}, m.snap ? { paymentAccepted: 'SNAP/EBT' } : {});
 
-/* ---------- FAQ (answers computed from the data) ---------- */
-const weekdayCount = DAYS.map(d => markets.filter(m => m.sessions.some(s => s.day === d)).length);
-const busiest = weekdayCount.map((n, i) => [n, i]).sort((a, b) => b[0] - a[0]);
-const seasonal = markets.filter(m => !m.yearRound);
-const monthMode = arr => { const c = {}; arr.forEach(x => c[x] = (c[x] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 2).map(e => MONL[e[0] - 1]).sort((a, b) => MONL.indexOf(a) - MONL.indexOf(b)); };
-const opens = monthMode(seasonal.map(m => Math.min(...m.sessions.map(s => +s.from.slice(0, 2)))));
-const closes = monthMode(seasonal.map(m => Math.max(...m.sessions.map(s => +s.to.slice(0, 2)))));
-const snap = markets.filter(m => m.snap === true).sort(byName);
-const weekday = markets.filter(m => m.sessions.some(s => ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(s.day))).sort(byName);
-const link = m => '<a href="' + esc(m.page) + '">' + esc(m.name) + '</a>';
-const FAQ = [
-  ['Which farmers markets in the DC area are open year-round?',
-    YR.length + ' of the ' + N + ' markets in DC, Maryland and Northern Virginia run all year.',
-    STATES.map(([st, label]) => { const g = YR.filter(m => m.state === st).sort(byName); return g.length ? label + ': ' + listJoin(g.map(m => m.name)) + '.' : ''; }).join(' '),
-    STATES.map(([st, label]) => { const g = YR.filter(m => m.state === st).sort(byName); return g.length ? '<p><b>' + esc(label) + ':</b> ' + g.map(link).join(', ') + '.</p>' : ''; }).join('')],
-  ['What day has the most farmers markets in the DMV?',
-    DAYL[busiest[0][1]] + ' has the most: ' + busiest[0][0] + ' of the ' + N + ' markets meet on ' + DAYL[busiest[0][1]] + 's at some point in the year, followed by ' + DAYL[busiest[1][1]] + ' with ' + busiest[1][0] + '.',
-    'Weekdays have far fewer markets: ' + listJoin(busiest.slice(2).sort((a, b) => a[1] - b[1]).map(([n, i]) => DAYL[i] + ' ' + n)) + '.', ''],
-  ['When is farmers market season in DC, Maryland and Virginia?',
-    'Most seasonal markets open in ' + listJoin(opens) + ' and close in ' + listJoin(closes) + '.',
-    YR.length + ' markets stay open all winter, and ' + YR.filter(m => m.sessions.some(s => s.from === '01-01' && s.to !== '12-31')).length + ' of them keep shorter or different hours from January to March.', ''],
-  ['Which DMV farmers markets accept SNAP?',
-    snap.length + ' markets in this directory confirm they accept SNAP/EBT.',
-    'They are ' + listJoin(snap.map(m => m.name)) + '. Others may also accept SNAP, so check with the market.',
-    '<p>' + snap.map(link).join(', ') + '. Others may also accept SNAP, so check with the market.</p>'],
-  ['Are there farmers markets open on weekdays?',
-    'Yes. ' + weekday.length + ' markets meet on a weekday, in the morning or in the afternoon and evening depending on the market.',
-    listJoin(weekday.map(m => m.name + ' (' + dayNames(m).filter(d => !['Saturday', 'Sunday'].includes(d)).join(', ') + ')')) + '.',
-    '<p>' + weekday.map(m => link(m) + ' (' + esc(dayNames(m).filter(d => !['Saturday', 'Sunday'].includes(d)).join(', ')) + ')').join(', ') + '.</p>'],
-  ['How up to date are these market hours?',
-    'Schedules are for the ' + SITE.seasonYear + ' season and were last updated ' + fmtDate(SITE.updated) + '.',
-    'They come from each market\'s or operator\'s website, county listings and the DC Health farmers market guide, and every market page links to its source. Holiday closures and weather cancellations aren\'t included, so check the market\'s own site before you go.', ''],
-];
-const faqHTML = FAQ.map(([q, a, more, moreHTML]) => '<div class="qa"><h3>' + esc(q) + '</h3><p>' + esc(a) + '</p>' + (moreHTML || (more ? '<p>' + esc(more) + '</p>' : '')) + '</div>').join('');
-const faqLD = { '@type': 'FAQPage', '@id': BASE + '/#faq', mainEntity: FAQ.map(([q, a, more]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: (a + ' ' + more).trim() } })) };
-
 /* ---------- homepage directory ---------- */
 const dirHTML = STATES.map(([st, label]) => {
   const g = markets.filter(m => m.state === st).sort(byName);
   return '<h3>' + esc(label) + ' <span>' + g.length + ' markets</span></h3><ul class="dir">' + g.map(m =>
     '<li><a href="' + esc(m.page) + '">' + esc(m.name) + '</a><span>' + esc(m.area) + '</span><span>' + esc(schedText(m)) + '</span>' +
-    (m.yearRound || m.snap ? '<span class="tg">' + [m.yearRound ? 'Year-round' : '', m.snap ? 'SNAP' : ''].filter(Boolean).join(' · ') + '</span>' : '') + '</li>').join('') + '</ul>';
+    (m.yearRound || m.snap || m.indoor ? '<span class="tg">' + [m.yearRound ? 'Year-round' : '', m.snap ? (m.snapMatch ? 'SNAP + match' : 'SNAP') : '', m.indoor ? 'Indoor' : ''].filter(Boolean).join(' · ') + '</span>' : '') + '</li>').join('') + '</ul>';
 }).join('');
 
 const websiteLD = { '@type': 'WebSite', '@id': BASE + '/#website', url: BASE + '/', name: 'DMV farmers markets', inLanguage: 'en-US',
   description: 'Map and calendar of ' + N + ' farmers markets in Washington DC, suburban Maryland and Northern Virginia.' };
 const listLD = { '@type': 'ItemList', '@id': BASE + '/#markets', name: 'Farmers markets in DC, Maryland and Northern Virginia', numberOfItems: N,
   itemListElement: [...markets].sort(byName).map((m, i) => ({ '@type': 'ListItem', position: i + 1, url: m.page, name: m.name })) };
-const homeLD = ld({ '@context': 'https://schema.org', '@graph': [websiteLD, Object.assign({ '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: 'DMV farmers markets map & calendar', isPartOf: { '@id': BASE + '/#website' }, dateModified: SITE.updated }), listLD, faqLD] });
+const homeLD = ld({ '@context': 'https://schema.org', '@graph': [websiteLD, Object.assign({ '@type': 'WebPage', '@id': BASE + '/#page', url: BASE + '/', name: 'DMV farmers markets map & calendar', isPartOf: { '@id': BASE + '/#website' }, dateModified: SITE.updated }), listLD] });
 
 const fill = s => s.replace(/\{\{N\}\}/g, N).replace(/\{\{YR\}\}/g, YR.length).replace(/\{\{UPDATED\}\}/g, fmtDate(SITE.updated)).replace(/\{\{UPDATED_ISO\}\}/g, SITE.updated).replace(/\{\{YEAR\}\}/g, SITE.seasonYear);
-const data = 'window.MARKETS=' + json(markets) + ';window.GEO=' + json(geo) + ';window.DATA_NOTE=' + json(note) + ';';
+const data = 'window.MARKETS=' + json(markets) + ';window.GEO=' + json(geo) + ';window.PRODUCE=' + json(produce) + ';window.DATA_NOTE=' + json(note) + ';';
 const home = fill(read('src/index.html'))
-  .replace('<!--JSONLD-->', () => homeLD).replace('<!--DIRECTORY-->', () => dirHTML).replace('<!--FAQ-->', () => faqHTML).replace('/*DATA*/', () => data);
+  .replace('<!--JSONLD-->', () => homeLD).replace('<!--DIRECTORY-->', () => dirHTML).replace('/*DATA*/', () => data);
 fs.writeFileSync(p('index.html'), home);
+
+/* ---------- calendar files (.ics) ---------- */
+// One weekly repeating event per session, for the season year. Seasons that wrap past New Year run into the next year.
+// Sessions whose season ended before the last-updated date are left out, so nobody adds past dates.
+const ICSDAY = { Sun: 'SU', Mon: 'MO', Tue: 'TU', Wed: 'WE', Thu: 'TH', Fri: 'FR', Sat: 'SA' };
+const icsEsc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+const fold = line => { const out = []; let s = line; while (Buffer.byteLength(s) > 74) { let n = 74; while (Buffer.byteLength(s.slice(0, n)) > 74) n--; out.push(s.slice(0, n)); s = ' ' + s.slice(n); } out.push(s); return out.join('\r\n'); };
+const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, '');
+const VTZ = ['BEGIN:VTIMEZONE', 'TZID:America/New_York', 'BEGIN:DAYLIGHT', 'TZOFFSETFROM:-0500', 'TZOFFSETTO:-0400', 'TZNAME:EDT', 'DTSTART:19700308T020000', 'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU', 'END:DAYLIGHT',
+  'BEGIN:STANDARD', 'TZOFFSETFROM:-0400', 'TZOFFSETTO:-0500', 'TZNAME:EST', 'DTSTART:19701101T020000', 'RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU', 'END:STANDARD', 'END:VTIMEZONE'];
+function icsEvents(m) {
+  const Y = SITE.seasonYear, built = new Date(SITE.updated + 'T00:00:00Z'), stamp = SITE.updated.replace(/-/g, '') + 'T000000Z';
+  const ev = [];
+  const lastDay = (mo, y) => new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const firstOnOrAfter = (d, day, ok = () => true) => { const x = new Date(d); for (let k = 0; k < 800; k++) { if (x.getUTCDay() === DAYS.indexOf(day) && ok(x)) return x; x.setUTCDate(x.getUTCDate() + 1); } return null; };
+  [...m.sessions].sort(dayOrder).forEach((s, i) => {
+    const [fm, fd] = s.from.split('-').map(Number), [tm, td] = s.to.split('-').map(Number);
+    const wraps = pmdNum(s.from) > pmdNum(s.to);
+    let first, rule;
+    if (m.yearRound && fd === 1 && td === lastDay(tm, 2027)) {
+      // whole months that repeat every year: e.g. Jan-Mar winter hours, Apr-Dec summer hours
+      const months = []; for (let k = fm; ; k = k % 12 + 1) { months.push(k); if (k === tm) break; }
+      first = firstOnOrAfter(built, s.day, x => months.includes(x.getUTCMonth() + 1));
+      rule = 'RRULE:FREQ=WEEKLY;BYDAY=' + ICSDAY[s.day] + (months.length < 12 ? ';BYMONTH=' + months.join(',') : '');
+    } else {
+      let y = Y, to = new Date(Date.UTC(wraps ? y + 1 : y, tm - 1, td));
+      if (to < built && m.yearRound) { y++; to = new Date(Date.UTC(wraps ? y + 1 : y, tm - 1, td)); }  // year-round markets repeat
+      if (to < built) return;                                                                      // seasonal market already over
+      const from = new Date(Date.UTC(y, fm - 1, fd));
+      first = firstOnOrAfter(from > built ? from : built, s.day);
+      if (!first || first > to) return;
+      rule = 'RRULE:FREQ=WEEKLY;BYDAY=' + ICSDAY[s.day] + ';UNTIL=' + ymd(new Date(to.getTime() + 864e5)) + 'T045959Z';
+    }
+    if (!first) return;
+    const t = x => x.replace(':', '') + '00';
+    ev.push(['BEGIN:VEVENT', 'UID:' + m.slug + '-' + i + '@' + BASE.replace(/^https?:\/\//, ''), 'DTSTAMP:' + stamp,
+      'DTSTART;TZID=America/New_York:' + ymd(first) + 'T' + t(s.start), 'DTEND;TZID=America/New_York:' + ymd(first) + 'T' + t(s.end), rule,
+      'SUMMARY:' + icsEsc(m.name), 'LOCATION:' + icsEsc(m.address), 'GEO:' + m.lat + ';' + m.lng, 'URL:' + m.page,
+      'DESCRIPTION:' + icsEsc(DAYL[DAYS.indexOf(s.day)] + 's ' + span(s) + ' (' + (yearRoundSession(s) ? 'year-round' : season(s)) + '). Holiday closures and weather cancellations aren\'t included' + (m.url ? '; check ' + m.url + ' before you go' : '') + '. ' + m.page),
+      'END:VEVENT'].map(fold).join('\r\n'));
+  });
+  if (!ev.length) return null;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DMV farmers markets//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', fold('X-WR-CALNAME:' + icsEsc(m.name)), 'X-WR-TIMEZONE:America/New_York', ...VTZ, ...ev, 'END:VCALENDAR'].join('\r\n') + '\r\n';
+}
 
 /* ---------- market pages ---------- */
 const pageCSS = `:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#16231a,#e8efe5);--mut:light-dark(#566659,#9fb0a2);--band:light-dark(#1d4a2c,#12301c);--bink:#f4f8f1;--acc:light-dark(#c8361f,#ff6b4f);--onacc:light-dark(#fff,#16231a);--fo:light-dark(#16231a,#f2b13a);--sq:light-dark(#f2b13a,#e9a92f);--soft:light-dark(#f0f5ec,#17231a);--line:light-dark(#d6dfd2,#2a3b2e);--line2:light-dark(#b3c2ad,#3d5443)}
@@ -115,6 +125,7 @@ h1{font-size:clamp(32px,5vw,48px)}.area{margin:8px 0 0;font-size:18px;opacity:.9
 h2{font-size:28px;margin:32px 0 12px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}td{font-variant-numeric:tabular-nums}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);font-weight:600;text-decoration:none}.btn:hover{background:var(--soft)}.btn.p{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.btn.p:hover{background:color-mix(in srgb,var(--acc) 88%,#000)}
 dl{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 16px;margin:0}dt{color:var(--mut)}dd{margin:0}
+.btn svg{width:18px;height:18px;margin-right:8px}.hint{font-size:14px;color:var(--mut);margin:8px 0 0}
 .note{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:16px}
 ul.near{list-style:none;padding:0;margin:0}ul.near li{padding:10px 0;border-bottom:1px solid var(--line)}ul.near span{display:block;font-size:14px;color:var(--mut)}
 footer{background:var(--band);color:var(--bink);font-size:15px;margin-top:40px}footer p{margin:0 0 8px;opacity:.92}
@@ -124,7 +135,9 @@ const md=d=>(d.getMonth()+1)*100+d.getDate(),pm=s=>{const[a,b]=s.split('-').map(
 const inS=(s,d)=>{const x=md(d),a=pm(s.from),b=pm(s.to);return a<=b?x>=a&&x<=b:x>=a||x<=b};
 const t12=t=>{let[h,mi]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(mi?':'+String(mi).padStart(2,'0'):'')+ap};
 const on=d=>S.filter(s=>s.day===D[d.getDay()]&&inS(s,d));const t=new Date();t.setHours(0,0,0,0);let msg='';
-const o=on(t);if(o.length)msg='Open today, '+o.map(s=>t12(s.start)+'–'+t12(s.end)).join(', ');
+const n=new Date(),nm=n.getHours()*60+n.getMinutes(),mm=x=>{const[h,y]=x.split(':').map(Number);return h*60+y};
+const o=on(t).filter(s=>mm(s.end)>nm).sort((a,b)=>a.start.localeCompare(b.start));
+if(o.length){const s=o[0];msg=mm(s.start)<=nm?'Open now · until '+t12(s.end):'Open today, '+t12(s.start)+'–'+t12(s.end)}
 else for(let i=1;i<370;i++){const d=new Date(t);d.setDate(d.getDate()+i);const x=on(d);if(x.length){msg='Next market: '+(i===1?'tomorrow':DL[d.getDay()]+', '+ML[d.getMonth()]+' '+d.getDate())+', '+t12(x[0].start)+'–'+t12(x[0].end);break}}
 document.getElementById('now').textContent=msg}</script>`;
 const fontLinks = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">';
@@ -135,6 +148,8 @@ for (const m of markets) {
   const title = m.name + ': hours and season | DMV farmers markets';
   const desc = trim(m.name + ' in ' + m.area + ': ' + schedText(m) + '. ' + (m.yearRound ? 'Open year-round.' : 'Seasonal market.') + ' Address, hours and nearby markets.', 160);
   const rows = [...m.sessions].sort(dayOrder).map(s => '<tr><td>' + DAYL[DAYS.indexOf(s.day)] + '</td><td>' + esc(span(s)) + '</td><td>' + esc(season(s)) + '</td></tr>').join('');
+  const ics = icsEvents(m);
+  const calBtn = ics ? '<a class="btn" href="' + m.slug + '.ics" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Add to calendar</a>' : '';
   const crumbs = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'DMV farmers markets', item: BASE + '/' }, { '@type': 'ListItem', position: 2, name: m.name, item: m.page }] };
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -173,12 +188,17 @@ ${ld({ '@context': 'https://schema.org', '@graph': [Object.assign(marketLD(m), {
 <table><thead><tr><th>Day</th><th>Hours</th><th>Season</th></tr></thead><tbody>${rows}</tbody></table>
 ${m.note ? '<p class="note">' + esc(m.note) + '</p>' : ''}
 ${m.confidence !== 'high' ? '<p class="note">Hours or season dates are only partly confirmed. Check the market\'s own site before you go.</p>' : ''}
+${calBtn ? '<div class="row">' + calBtn + '</div><p class="hint">Adds the weekly market days' + (m.yearRound ? '' : ' for the ' + SITE.seasonYear + ' season') + ' to Apple Calendar, Google Calendar or Outlook.</p>' : '<p class="hint">The ' + SITE.seasonYear + ' season has ended. Next season\'s dates will be added once the market confirms them.</p>'}
 <h2>Where it is</h2>
 <p>${esc(m.address)}</p>
 <div class="row"><a class="btn p" href="https://www.google.com/maps/dir/?api=1&amp;destination=${m.lat},${m.lng}" rel="noopener">Directions</a><a class="btn" href="/#m-${esc(m.slug)}">See it on the map</a>${m.url ? '<a class="btn" href="' + esc(m.url) + '" rel="noopener">Market website</a>' : ''}</div>
 <h2>Details</h2>
 <dl>
 <dt>Accepts SNAP</dt><dd>${m.snap === true ? 'Yes' : m.snap === false ? 'Not confirmed' : 'Unknown. Ask the market.'}</dd>
+${m.snapMatch ? '<dt>SNAP matching</dt><dd>' + (m.snapMatch === true ? 'Yes' : esc(m.snapMatch)) + '</dd>' : ''}
+${m.indoor ? '<dt>Indoors</dt><dd>' + (m.indoor === true ? 'Yes, there\'s an indoor market hall' : esc(m.indoor)) + '</dd>' : ''}
+${m.parking ? '<dt>Parking</dt><dd>' + esc(m.parking) + '</dd>' : ''}
+${m.dogs != null ? '<dt>Dogs</dt><dd>' + (m.dogs === true ? 'Welcome' : m.dogs === false ? 'Not allowed' : esc(m.dogs)) + '</dd>' : ''}
 ${m.operator ? '<dt>Run by</dt><dd>' + esc(m.operator) + '</dd>' : ''}
 <dt>County</dt><dd>${esc(m.county)}</dd>
 ${m.source ? '<dt>Schedule source</dt><dd><a href="' + esc(m.source) + '" rel="noopener">' + esc(m.source.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></dd>' : ''}
@@ -195,6 +215,7 @@ ${statusJS(m)}
 `;
   fs.mkdirSync(p('markets/' + m.slug), { recursive: true });
   fs.writeFileSync(p('markets/' + m.slug + '/index.html'), html);
+  if (ics) fs.writeFileSync(p('markets/' + m.slug + '/' + m.slug + '.ics'), ics);
 }
 
 /* ---------- sitemap ---------- */

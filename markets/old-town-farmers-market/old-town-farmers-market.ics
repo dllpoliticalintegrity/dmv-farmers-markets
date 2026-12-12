@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Old Town Farmers' Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:old-town-farmers-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261212T070000
+DTEND;TZID=America/New_York:20261212T120000
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Old Town Farmers' Market
+LOCATION:100 block N Royal St (Tavern Square)\, Alexandria\, VA 22314
+GEO:38.8048;-77.0437
+URL:https://dmvfarmersmarkets.com/markets/old-town-farmers-market/
+DESCRIPTION:Saturdays 7am–12pm (year-round). Holiday closures and weathe
+ r cancellations aren't included\; check https://alexandriava.gov/OldTownF
+ armersMarket before you go. https://dmvfarmersmarkets.com/markets/old-tow
+ n-farmers-market/
+END:VEVENT
+END:VCALENDAR

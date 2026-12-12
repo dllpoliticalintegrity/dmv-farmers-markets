@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Riverdale Park Farmers Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:riverdale-park-farmers-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20270107T150000
+DTEND;TZID=America/New_York:20270107T190000
+RRULE:FREQ=WEEKLY;BYDAY=TH;BYMONTH=1,2,3,4,5,6,7,8,9,10,11
+SUMMARY:Riverdale Park Farmers Market
+LOCATION:4650 Queensbury Rd\, Riverdale Park\, MD 20737
+GEO:38.9628;-76.9362
+URL:https://dmvfarmersmarkets.com/markets/riverdale-park-farmers-market/
+DESCRIPTION:Thursdays 3pm–7pm (Jan 1–Nov 30). Holiday closures and wea
+ ther cancellations aren't included\; check https://www.riverdaleparkmd.go
+ v/our_town/explore_town_of_riverdale_park/farmers_market/index.php before
+  you go. https://dmvfarmersmarkets.com/markets/riverdale-park-farmers-mar
+ ket/
+END:VEVENT
+BEGIN:VEVENT
+UID:riverdale-park-farmers-market-1@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261217T150000
+DTEND;TZID=America/New_York:20261217T183000
+RRULE:FREQ=WEEKLY;BYDAY=TH;BYMONTH=12
+SUMMARY:Riverdale Park Farmers Market
+LOCATION:4650 Queensbury Rd\, Riverdale Park\, MD 20737
+GEO:38.9628;-76.9362
+URL:https://dmvfarmersmarkets.com/markets/riverdale-park-farmers-market/
+DESCRIPTION:Thursdays 3pm–6:30pm (Dec 1–Dec 31). Holiday closures and 
+ weather cancellations aren't included\; check https://www.riverdaleparkmd
+ .gov/our_town/explore_town_of_riverdale_park/farmers_market/index.php bef
+ ore you go. https://dmvfarmersmarkets.com/markets/riverdale-park-farmers-
+ market/
+END:VEVENT
+END:VCALENDAR

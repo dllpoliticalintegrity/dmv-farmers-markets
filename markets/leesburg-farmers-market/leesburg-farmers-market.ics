@@ -1,0 +1,73 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Leesburg Farmers Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:leesburg-farmers-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20270102T090000
+DTEND;TZID=America/New_York:20270102T120000
+RRULE:FREQ=WEEKLY;BYDAY=SA;BYMONTH=1,2,3,4
+SUMMARY:Leesburg Farmers Market
+LOCATION:Virginia Village Shopping Center\, 30 Catoctin Cir SE\, Leesburg\
+ , VA 20175
+GEO:39.1071;-77.5652
+URL:https://dmvfarmersmarkets.com/markets/leesburg-farmers-market/
+DESCRIPTION:Saturdays 9am–12pm (Jan 1–Apr 30). Holiday closures and we
+ ather cancellations aren't included\; check https://www.loudounfarmersmar
+ kets.org/leesburg-saturday before you go. https://dmvfarmersmarkets.com/m
+ arkets/leesburg-farmers-market/
+END:VEVENT
+BEGIN:VEVENT
+UID:leesburg-farmers-market-1@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20270501T080000
+DTEND;TZID=America/New_York:20270501T120000
+RRULE:FREQ=WEEKLY;BYDAY=SA;BYMONTH=5,6,7,8,9,10
+SUMMARY:Leesburg Farmers Market
+LOCATION:Virginia Village Shopping Center\, 30 Catoctin Cir SE\, Leesburg\
+ , VA 20175
+GEO:39.1071;-77.5652
+URL:https://dmvfarmersmarkets.com/markets/leesburg-farmers-market/
+DESCRIPTION:Saturdays 8am–12pm (May 1–Oct 31). Holiday closures and we
+ ather cancellations aren't included\; check https://www.loudounfarmersmar
+ kets.org/leesburg-saturday before you go. https://dmvfarmersmarkets.com/m
+ arkets/leesburg-farmers-market/
+END:VEVENT
+BEGIN:VEVENT
+UID:leesburg-farmers-market-2@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261212T090000
+DTEND;TZID=America/New_York:20261212T120000
+RRULE:FREQ=WEEKLY;BYDAY=SA;BYMONTH=11,12
+SUMMARY:Leesburg Farmers Market
+LOCATION:Virginia Village Shopping Center\, 30 Catoctin Cir SE\, Leesburg\
+ , VA 20175
+GEO:39.1071;-77.5652
+URL:https://dmvfarmersmarkets.com/markets/leesburg-farmers-market/
+DESCRIPTION:Saturdays 9am–12pm (Nov 1–Dec 31). Holiday closures and we
+ ather cancellations aren't included\; check https://www.loudounfarmersmar
+ kets.org/leesburg-saturday before you go. https://dmvfarmersmarkets.com/m
+ arkets/leesburg-farmers-market/
+END:VEVENT
+END:VCALENDAR
