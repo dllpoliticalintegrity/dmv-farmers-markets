@@ -38,18 +38,18 @@ node build.js
 
 There are no dependencies. The page loads Leaflet and Google Fonts from CDNs.
 
-## Deploying
+## Hosting
 
-Every push to `main` runs `.github/workflows/pages.yml`. It rebuilds the page from `data/` and deploys it to GitHub Pages at https://dmvfarmersmarkets.com/. The `CNAME` file sets that domain. DNS is on Cloudflare, with the records set to DNS only (grey cloud). You can also start it by hand from the repo's Actions tab.
+The site is live at https://dmvfarmersmarkets.com/ on Cloudflare, which serves the repo's files as they are committed. Always commit the rebuilt `index.html`.
 
-Pages must be set to use GitHub Actions once: in the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+`.github/workflows/pages.yml` also publishes a copy to GitHub Pages on every push to `main`. Its `<link rel="canonical">` points search engines to the main domain.
 
-## Data
+## Link preview
 
-The schedules are for the 2026 season. They were gathered in December 2026 from:
+`og.png` is the 1200×630 image shown when the link is shared. The share tags in `src/index.html` point to it. Regenerate it after changing the market data:
 
-- market and operator websites
-- Fairfax County and Montgomery County listings
-- the DC Health 2026 farmers market guide
+```sh
+node scripts/og-image.js
+```
 
-Holiday closures and weather cancellations aren't included.
+This needs Playwright with Chromium. Social sites cache previews: to refresh one, use Facebook's Sharing Debugger or LinkedIn's Post Inspector.
