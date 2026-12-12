@@ -380,7 +380,7 @@ $('#next').addEventListener('click',()=>{let[y,m]=st.ym;m++;if(m>11){m=0;y++}st.
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 $('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b){$('#map').scrollIntoView({behavior:calm(),block:'center'});select(+b.dataset.id,true)}});
 $('#more').addEventListener('click',()=>{st.more=!st.more;list()});
-$('#ftog').addEventListener('click',()=>{const o=$('#ftog').getAttribute('aria-expanded')!=='true';$('#ftog').setAttribute('aria-expanded',o);$('#filters').hidden=!o;if(o)$('#q').focus({preventScroll:true})});
+$('#ftog').addEventListener('click',()=>{const o=$('#ftog').getAttribute('aria-expanded')!=='true';$('#ftog').setAttribute('aria-expanded',o);$('#filters').hidden=!o});
 const fcount=()=>{const n=(st.sts.size<3)+!!st.q+st.yr+st.snap+st.hide;$('#fcount').hidden=!n;$('#fcount').textContent=n};
 /* mobile tab bar: mark the section in view */
 const tabs=[...document.querySelectorAll('.tabs a')];
