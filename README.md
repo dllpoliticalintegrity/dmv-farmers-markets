@@ -40,7 +40,7 @@ There are no dependencies. The page loads Leaflet and Google Fonts from CDNs.
 
 ## Deploying
 
-Every push to `main` runs `.github/workflows/pages.yml`. It rebuilds the page from `data/` and deploys it to GitHub Pages at https://dllpoliticalintegrity.github.io/dmv-farmers-markets/. You can also start it by hand from the repo's Actions tab.
+Every push to `main` runs `.github/workflows/pages.yml`. It rebuilds the page from `data/` and deploys it to GitHub Pages at https://dmvfarmersmarkets.com/. The `CNAME` file sets that domain. DNS is on Cloudflare, with the records set to DNS only (grey cloud). You can also start it by hand from the repo's Actions tab.
 
 Pages must be set to use GitHub Actions once: in the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
