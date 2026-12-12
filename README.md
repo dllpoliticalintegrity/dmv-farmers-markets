@@ -38,6 +38,12 @@ node build.js
 
 There are no dependencies. The page loads Leaflet and Google Fonts from CDNs.
 
+## Deploying
+
+Every push to `main` runs `.github/workflows/pages.yml`. It rebuilds the page from `data/` and deploys it to GitHub Pages at https://dllpoliticalintegrity.github.io/dmv-farmers-markets/. You can also start it by hand from the repo's Actions tab.
+
+Pages must be set to use GitHub Actions once: in the repo, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
+
 ## Data
 
 The schedules are for the 2026 season. They were gathered in December 2026 from:
