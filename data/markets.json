@@ -1,0 +1,1920 @@
+[
+ {
+  "name": "FRESHFARM Dupont Circle Market",
+  "area": "Dupont Circle, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "1600 20th St NW, Washington, DC 20009",
+  "lat": 38.9113,
+  "lng": -77.0452,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "08:30",
+    "end": "13:30",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/dupont-circle",
+  "source": "https://www.freshfarm.org/markets/dupont-circle",
+  "confidence": "high",
+  "note": "On 20th St NW between Massachusetts & Connecticut Aves (by PNC Bank lot); same hours year-round."
+ },
+ {
+  "name": "Eastern Market",
+  "area": "Capitol Hill, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "225 7th St SE, Washington, DC 20003",
+  "lat": 38.8866,
+  "lng": -76.9965,
+  "sessions": [
+   {
+    "day": "Tue",
+    "start": "12:00",
+    "end": "16:00",
+    "from": "01-01",
+    "to": "12-31"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "15:00",
+    "from": "01-01",
+    "to": "12-31"
+   },
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "15:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Eastern Market (District of Columbia, DGS)",
+  "url": "https://easternmarket-dc.org/",
+  "source": "https://easternmarket-dc.org/our-farmers/",
+  "confidence": "high",
+  "note": "Outdoor Farmers' Line Tue 12-4, Sat & Sun 9-3 (outdoor arts/flea to 4pm). Indoor market hall open Tue-Sat 8am-6pm, Sun 8am-5pm; closed Mon."
+ },
+ {
+  "name": "FRESHFARM Columbia Heights Market",
+  "area": "Columbia Heights, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "Civic Plaza, 1400 Park Rd NW, Washington, DC 20010",
+  "lat": 38.9302,
+  "lng": -77.0324,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "10:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-01",
+    "to": "12-31"
+   },
+   {
+    "day": "Wed",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "05-06",
+    "to": "11-25"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/columbia-heights-sat",
+  "source": "https://www.freshfarm.org/markets/columbia-heights-sat",
+  "confidence": "high",
+  "note": "Civic Plaza at 14th St & Park Rd NW (successor to the Columbia Heights Community Marketplace). Winter hours 10-1 Jan-Mar; Wednesday market seasonal."
+ },
+ {
+  "name": "Petworth Community Market",
+  "area": "Petworth, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "9th St NW & Upshur St NW, Washington, DC 20011",
+  "lat": 38.9418,
+  "lng": -77.0251,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-02",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Petworth Community Market",
+  "url": "",
+  "source": "https://www.popville.com/2026/04/petworth-farmers-market-return/",
+  "confidence": "medium",
+  "note": "2026 opened May 2; runs Saturdays May-November, rain or shine. End date approximate."
+ },
+ {
+  "name": "Mount Pleasant Farmers Market",
+  "area": "Mount Pleasant, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "3200 Mount Pleasant St NW (17th & Lamont plaza), Washington, DC 20010",
+  "lat": 38.9317,
+  "lng": -77.0387,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Mount Pleasant Farmers Market",
+  "url": "",
+  "source": "https://www.freshfarm.org/app/uploads/2026/07/2026-Farmers-Market-Mini-Guide.pdf",
+  "confidence": "medium",
+  "note": "Listed year-round in the 2026 DC Health farmers market guide; winter hours not confirmed."
+ },
+ {
+  "name": "Palisades Farmers Market",
+  "area": "Palisades, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "48th Pl NW & MacArthur Blvd NW, Washington, DC 20016",
+  "lat": 38.918,
+  "lng": -77.0963,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Palisades Farmers Market",
+  "url": "https://palisadesdc.org/",
+  "source": "https://www.freshfarm.org/app/uploads/2026/07/2026-Farmers-Market-Mini-Guide.pdf",
+  "confidence": "medium",
+  "note": "Year-round per 2026 DC Health guide; winter hours not separately confirmed."
+ },
+ {
+  "name": "Bloomingdale Farmers Market",
+  "area": "Bloomingdale, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "105 R St NW (1st & R St NW), Washington, DC 20001",
+  "lat": 38.9127,
+  "lng": -77.0125,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Bloomingdale Farmers Market",
+  "url": "",
+  "source": "https://www.freshfarm.org/app/uploads/2026/07/2026-Farmers-Market-Mini-Guide.pdf",
+  "confidence": "medium",
+  "note": "2026 DC Health guide lists it year-round; some older listings say May-Nov only."
+ },
+ {
+  "name": "FRESHFARM Union Market District Market",
+  "area": "NoMa / Union Market, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "1298 5th St NE, Washington, DC 20002",
+  "lat": 38.9086,
+  "lng": -76.9982,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "04-05",
+    "to": "11-22"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/union-market-district",
+  "source": "https://www.freshfarm.org/markets/union-market-district",
+  "confidence": "high",
+  "note": "Adjacent to Union Market, 5th St & Neal Pl NE."
+ },
+ {
+  "name": "Ward 8 Farmers Market",
+  "area": "Congress Heights, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "2724 Martin Luther King Jr Ave SE, Washington, DC 20032",
+  "lat": 38.8477,
+  "lng": -76.9961,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "06-06",
+    "to": "10-31"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Ward 8 Farmers Market",
+  "url": "",
+  "source": "https://www.freshfarm.org/app/uploads/2026/07/2026-Farmers-Market-Mini-Guide.pdf",
+  "confidence": "medium",
+  "note": "2026 DC Health guide: Saturdays June-October. Long-running community market founded 1998; location has moved over the years."
+ },
+ {
+  "name": "FRESHFARM Monroe Street Market",
+  "area": "Brookland, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "716 Monroe St NE, Washington, DC 20017",
+  "lat": 38.9328,
+  "lng": -76.9949,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "10:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/monroe-st",
+  "source": "https://www.freshfarm.org/markets/monroe-st",
+  "confidence": "high",
+  "note": "Arts Walk & Plaza by the Brookland/CUA Metro. Winter hours 10-1 Jan-Mar."
+ },
+ {
+  "name": "FRESHFARM Foggy Bottom Market",
+  "area": "Foggy Bottom, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "I St NW between 23rd & 24th Sts (901 23rd St NW), Washington, DC 20037",
+  "lat": 38.901,
+  "lng": -77.0508,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Wed",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "04-01",
+    "to": "11-30"
+   },
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "12-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/foggy-bottom",
+  "source": "https://www.freshfarm.org/markets/foggy-bottom",
+  "confidence": "high",
+  "note": "Main-season hours 3-7 Apr-Nov; off-season 2-6."
+ },
+ {
+  "name": "FRESHFARM By The White House Market",
+  "area": "Downtown / Lafayette Square, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "810 Vermont Ave NW, Washington, DC 20420",
+  "lat": 38.9008,
+  "lng": -77.0352,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "11:00",
+    "end": "14:00",
+    "from": "04-02",
+    "to": "11-19"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/by-the-white-house",
+  "source": "https://www.freshfarm.org/markets/by-the-white-house",
+  "confidence": "high",
+  "note": "Lunchtime market on Vermont Ave between H & I Sts NW (successor to the former Penn Quarter market)."
+ },
+ {
+  "name": "Half Street Central Farm Market",
+  "area": "Navy Yard / Capitol Riverfront, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "1250 Half St SE, Washington, DC 20003",
+  "lat": 38.8748,
+  "lng": -77.0068,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-18",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Central Farm Markets",
+  "url": "https://www.centralfarmmarkets.com/half-street",
+  "source": "https://www.centralfarmmarkets.com/half-street",
+  "confidence": "high",
+  "note": "On Half St SE between M & N Sts."
+ },
+ {
+  "name": "Chevy Chase Farmers Market",
+  "area": "Chevy Chase, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "5701 Broad Branch Rd NW, Washington, DC 20015",
+  "lat": 38.9668,
+  "lng": -77.068,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Chevy Chase Farmers Market",
+  "url": "",
+  "source": "https://www.freshfarm.org/app/uploads/2026/07/2026-Farmers-Market-Mini-Guide.pdf",
+  "confidence": "medium",
+  "note": "At Lafayette Elementary School; producer-only, year-round per 2026 DC Health guide."
+ },
+ {
+  "name": "FRESHFARM H Street NE Market",
+  "area": "H Street / Atlas District, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "800 13th St NE, Washington, DC 20002",
+  "lat": 38.9003,
+  "lng": -76.9884,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "12:30",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/h-street-ne",
+  "source": "https://www.freshfarm.org/markets/h-street-ne",
+  "confidence": "high",
+  "note": "13th St NE between H & I Sts."
+ },
+ {
+  "name": "FRESHFARM Mount Vernon Triangle Market",
+  "area": "Mount Vernon Triangle, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "499 I St NW (5th St & Massachusetts Ave NW), Washington, DC 20001",
+  "lat": 38.9011,
+  "lng": -77.0184,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/mount-vernon-triangle",
+  "source": "https://www.freshfarm.org/markets/mount-vernon-triangle",
+  "confidence": "high",
+  "note": "Next to Milian Park."
+ },
+ {
+  "name": "FRESHFARM Cleveland Park Market",
+  "area": "Cleveland Park, DC",
+  "state": "DC",
+  "county": "District of Columbia",
+  "address": "3400 Connecticut Ave NW, Washington, DC 20008",
+  "lat": 38.9345,
+  "lng": -77.0582,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-04",
+    "to": "12-19"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/cleveland-park",
+  "source": "https://www.freshfarm.org/markets/cleveland-park",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Takoma Park Farmers Market",
+  "area": "Old Takoma, Takoma Park, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "6931 Laurel Ave, Takoma Park, MD 20912",
+  "lat": 38.9741,
+  "lng": -77.0119,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Takoma Park Farmers Market",
+  "url": "https://takomaparkmarket.com/",
+  "source": "https://takomaparkmarket.com/",
+  "confidence": "high",
+  "note": "Parking lot behind the Laurel Ave shops (entrance next to Truist Bank). SNAP at select vendors."
+ },
+ {
+  "name": "Crossroads Farmers Market",
+  "area": "Takoma Langley Crossroads, Takoma Park, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Anne St & University Blvd E, Takoma Park, MD 20912",
+  "lat": 38.99,
+  "lng": -76.9912,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "10:30",
+    "end": "14:30",
+    "from": "04-22",
+    "to": "11-25"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Crossroads Community Food Network",
+  "url": "https://www.crossroadscommunityfoodnetwork.org/farmers-market/",
+  "source": "https://www.crossroadscommunityfoodnetwork.org/farmers-market/",
+  "confidence": "high",
+  "note": "Known for matching SNAP/WIC/FMNP benefits up to $50/week."
+ },
+ {
+  "name": "FRESHFARM Downtown Silver Spring Market",
+  "area": "Downtown Silver Spring, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Veterans Plaza, 1 Veterans Pl, Silver Spring, MD 20910",
+  "lat": 38.997,
+  "lng": -77.0249,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "10:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/downtown-silver-spring",
+  "source": "https://www.freshfarm.org/markets/downtown-silver-spring",
+  "confidence": "high",
+  "note": "Winter hours 10-1 Jan-Mar."
+ },
+ {
+  "name": "Bethesda Central Farm Market",
+  "area": "Bethesda, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Bethesda Elementary School, 7600 Arlington Rd, Bethesda, MD 20814",
+  "lat": 38.9864,
+  "lng": -77.0999,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:30",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Central Farm Markets",
+  "url": "https://www.centralfarmmarkets.com/bethesda",
+  "source": "https://www.centralfarmmarkets.com/bethesda",
+  "confidence": "high",
+  "note": "Winter hours 9-1 Jan-Mar; closed Thanksgiving weekend."
+ },
+ {
+  "name": "Bethesda Women's Farm Market",
+  "area": "Bethesda, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "7155 Wisconsin Ave, Bethesda, MD 20814",
+  "lat": 38.9811,
+  "lng": -77.0921,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "07:00",
+    "end": "15:00",
+    "from": "01-01",
+    "to": "12-31"
+   },
+   {
+    "day": "Sat",
+    "start": "07:00",
+    "end": "15:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Montgomery Farm Women's Cooperative Market",
+  "url": "",
+  "source": "https://data.montgomerycountymd.gov/d/5bba-wcx9",
+  "confidence": "medium",
+  "note": "Historic (1932) indoor market, year-round. County's 2026 list shows Sat 7am-3pm; Wednesday hours from older listings (sources vary 7-3/8-2/8-4). Mostly cash. Separate Central Farm Markets 'Bethesda Midweek' market ran in its lot Wed 9-1, Jul 15-Nov 25, 2026."
+ },
+ {
+  "name": "Pike Central Farm Market",
+  "area": "Pike & Rose, North Bethesda, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "935 Prose St, North Bethesda, MD 20852",
+  "lat": 39.0516,
+  "lng": -77.1172,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-25",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Central Farm Markets",
+  "url": "https://www.centralfarmmarkets.com/pike",
+  "source": "https://www.centralfarmmarkets.com/pike",
+  "confidence": "high",
+  "note": "Special Thanksgiving market Tue Nov 24, 2026, 10am-2pm. Lot next to Pinstripes."
+ },
+ {
+  "name": "Rockville Farmers Market",
+  "area": "Rockville Town Center, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Jury Lot, Rt 28 (E Jefferson St) & Monroe St, Rockville, MD 20850",
+  "lat": 39.0792,
+  "lng": -77.1508,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-16",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "City of Rockville",
+  "url": "https://www.rockvillemd.gov/?p=45499",
+  "source": "https://www.rockvillemd.gov/?p=45499",
+  "confidence": "high",
+  "note": "Free parking in the county garage on Monroe St."
+ },
+ {
+  "name": "Olney Farmers & Artists Market",
+  "area": "Olney, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "2801 Olney-Sandy Spring Rd, Olney, MD 20832",
+  "lat": 39.1505,
+  "lng": -77.0579,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "Olney Farmers & Artists Market",
+  "url": "https://www.olneyfarmersmarket.com/",
+  "source": "https://www.olneyfarmersmarket.com/",
+  "confidence": "high",
+  "note": "Rt 108 at Prince Philip Dr (MedStar thrift shop grounds). Main season May-Nov, smaller winter market Nov-May; holiday market Dec 6, 11-2."
+ },
+ {
+  "name": "Kensington Farmers Market",
+  "area": "Kensington, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Historic Train Station, 3701 Howard Ave, Kensington, MD 20895",
+  "lat": 39.0268,
+  "lng": -77.0718,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Town of Kensington",
+  "url": "https://www.explorekensington.com/farmers-market",
+  "source": "https://tok.md.gov/event/kensington-farmers-market-149/2026-07-25/",
+  "confidence": "high",
+  "note": "Every Saturday year-round."
+ },
+ {
+  "name": "Wheaton Farmers Market",
+  "area": "Wheaton, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Evans Parkway Neighborhood Park, 2001 Evans Pkwy, Silver Spring, MD 20902",
+  "lat": 39.0274,
+  "lng": -77.0431,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "05-07",
+    "to": "12-24"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Milk Lady Markets",
+  "url": "https://www.milkladymarkets.org/",
+  "source": "https://www.milkladymarkets.org/",
+  "confidence": "medium",
+  "note": "2026 season May through Dec 24 per operator; exact opening date approximate. SNAP matching."
+ },
+ {
+  "name": "Gaithersburg Main Street Farmers Market",
+  "area": "Kentlands, Gaithersburg, MD",
+  "state": "MD",
+  "county": "Montgomery",
+  "address": "Main Street Pavilion, 301 Main St, Gaithersburg, MD 20878",
+  "lat": 39.1219,
+  "lng": -77.2388,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "City of Gaithersburg",
+  "url": "https://www.gaithersburgmd.gov/recreation/farmers-markets/main-street-farmers-market",
+  "source": "https://www.gaithersburgmd.gov/home/showpublisheddocument/12033/639001978652400000",
+  "confidence": "medium",
+  "note": "Summer season May 2-Nov 28, 2026; winter season Dec 5, 2026-Apr 24, 2027, same hours. City also runs Casey Farmers Market (Thu 11-2:30, 810 S Frederick Ave). No current 'Crown' farmers market found."
+ },
+ {
+  "name": "Riverdale Park Farmers Market",
+  "area": "Riverdale Park, MD",
+  "state": "MD",
+  "county": "Prince George's",
+  "address": "4650 Queensbury Rd, Riverdale Park, MD 20737",
+  "lat": 38.9628,
+  "lng": -76.9362,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "01-01",
+    "to": "11-30"
+   },
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "18:30",
+    "from": "12-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Riverdale Park Farmers Market, Inc.",
+  "url": "https://www.riverdaleparkmd.gov/our_town/explore_town_of_riverdale_park/farmers_market/index.php",
+  "source": "https://www.riverdaleparkmd.gov/our_town/explore_town_of_riverdale_park/farmers_market/index.php",
+  "confidence": "medium",
+  "note": "Town Center near the MARC station; December hours 3-6:30. Closest established market for Hyattsville/Mount Rainier."
+ },
+ {
+  "name": "College Park Farmers Market",
+  "area": "College Park, MD",
+  "state": "MD",
+  "county": "Prince George's",
+  "address": "Linson/Wells Lot, 5211 Campus Dr, College Park, MD 20740",
+  "lat": 38.976,
+  "lng": -76.9234,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "13:00",
+    "from": "04-25",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "College Park Farmers Market (independent)",
+  "url": "",
+  "source": "https://festivalnet.com/89857/College-Park-Maryland/Farmers-Markets/College-Park-Farmers-Market",
+  "confidence": "low",
+  "note": "2026 dates from a third-party listing; hours from older sources. Separate UMD campus market runs Wednesdays."
+ },
+ {
+  "name": "Greenbelt Farmers Market",
+  "area": "Greenbelt, MD",
+  "state": "MD",
+  "county": "Prince George's",
+  "address": "25 Crescent Rd, Greenbelt, MD 20770",
+  "lat": 39.0006,
+  "lng": -76.8774,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "05-10",
+    "to": "11-22"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Greenbelt Farmers Market",
+  "url": "https://greenbeltfarmersmarket.org/",
+  "source": "https://greenbeltfarmersmarket.org/",
+  "confidence": "medium",
+  "note": "Behind the Greenbelt Municipal Building. Mother's Day to the Sunday before Thanksgiving, closed Labor Day weekend; special holiday market in early December."
+ },
+ {
+  "name": "Bowie Farmers Market",
+  "area": "Bowie, MD",
+  "state": "MD",
+  "county": "Prince George's",
+  "address": "Bowie High School lot, 15200 Annapolis Rd, Bowie, MD 20715",
+  "lat": 38.9787,
+  "lng": -76.7433,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-17",
+    "to": "10-25"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "City of Bowie",
+  "url": "https://www.cityofbowie.org/103/Farmers-Market",
+  "source": "https://www.cityofbowie.org/103/Farmers-Market",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Anne Arundel County Farmers' Market",
+  "area": "Annapolis (Riva Rd), MD",
+  "state": "MD",
+  "county": "Anne Arundel",
+  "address": "Riva Rd & Harry S Truman Pkwy, Annapolis, MD 21401",
+  "lat": 38.975,
+  "lng": -76.5512,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "07:00",
+    "end": "12:00",
+    "from": "04-04",
+    "to": "12-31"
+   },
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Anne Arundel County Farmers' Market",
+  "url": "https://marylandsbest.maryland.gov/producers/anne-arundel-county-farmers-market/",
+  "source": "https://marylandsbest.maryland.gov/producers/anne-arundel-county-farmers-market/",
+  "confidence": "medium",
+  "note": "Pavilion market. Saturday main season from Apr 4, 2026; Sunday year-round (another listing says Sun 10-1). Some listings also show a seasonal weekday market (Tue or Wed)."
+ },
+ {
+  "name": "Field Fresh Farmers Market",
+  "area": "Frederick, MD",
+  "state": "MD",
+  "county": "Frederick",
+  "address": "Frederick Fairgrounds Lot A, 797 E Patrick St, Frederick, MD 21701",
+  "lat": 39.4107,
+  "lng": -77.3943,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-25",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Field Fresh Farmers Market",
+  "url": "https://marylandsbest.maryland.gov/producers/field-fresh-farmers-market/",
+  "source": "https://marylandsbest.maryland.gov/producers/field-fresh-farmers-market/",
+  "confidence": "medium",
+  "note": "Formerly West Frederick Farmers Market (since 1991); entrance off Franklin St. 2026 operation confirmed (MD Farmers Market Week, Aug 8); season dates approximated from prior years."
+ },
+ {
+  "name": "Oakland Mills Farmers Market",
+  "area": "Columbia, MD",
+  "state": "MD",
+  "county": "Howard",
+  "address": "Oakland Mills Village Center, 5851 Robert Oliver Pl, Columbia, MD 21045",
+  "lat": 39.21,
+  "lng": -76.8466,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-10",
+    "to": "11-01"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Howard County farmers markets (HCEDA)",
+  "url": "https://www.visithowardcounty.com/blog/post/farms-and-farmers-markets",
+  "source": "https://www.visithowardcounty.com/blog/post/farms-and-farmers-markets",
+  "confidence": "medium",
+  "note": "Other 2026 Howard Co. markets: Clarksville Commons Sat 9-1 (May 2-Nov 14), Ellicott City Wed 2-6, Old Ellicott City Sat 9-1."
+ },
+ {
+  "name": "Arlington Farmers Market",
+  "area": "Courthouse, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "1400 N Courthouse Rd, Arlington, VA 22201",
+  "lat": 38.8881,
+  "lng": -77.0835,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM (Arlington County-owned)",
+  "url": "https://www.freshfarm.org/markets/arlington",
+  "source": "https://www.freshfarm.org/markets/arlington",
+  "confidence": "high",
+  "note": "Courthouse parking lot; winter hours 9-12 Jan-Mar; opened 1979, expanded in 2026"
+ },
+ {
+  "name": "Ballston FRESHFARM Market",
+  "area": "Ballston, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "Welburn Square, 901 N Taylor St, Arlington, VA 22203",
+  "lat": 38.8813,
+  "lng": -77.112,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "18:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "04-01",
+    "to": "11-30"
+   },
+   {
+    "day": "Thu",
+    "start": "15:00",
+    "end": "18:00",
+    "from": "12-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/ballston",
+  "source": "https://www.freshfarm.org/markets/ballston",
+  "confidence": "high",
+  "note": "Thursdays (not Wednesday as some guides say); 3-7pm Apr-Nov, 3-6pm otherwise; closed Christmas Eve & New Year's Eve"
+ },
+ {
+  "name": "Rosslyn FRESHFARM Market",
+  "area": "Rosslyn, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "Central Place Plaza, 1800 N Lynn St, Arlington, VA 22209",
+  "lat": 38.8968,
+  "lng": -77.0712,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "05-06",
+    "to": "10-28"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/rosslyn",
+  "source": "https://www.freshfarm.org/markets/rosslyn",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Columbia Pike Farmers Market",
+  "area": "Columbia Pike, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "Pike Park, 2820 Columbia Pike, Arlington, VA 22204",
+  "lat": 38.862,
+  "lng": -77.0865,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Columbia Pike Revitalization Organization",
+  "url": "https://www.columbia-pike.org/farmers-market/",
+  "source": "https://www.columbia-pike.org/farmers-market/",
+  "confidence": "medium",
+  "note": "In front of Walgreens at Columbia Pike & S Walter Reed Dr; official page gives regular hours 9-1 (undated), year-round per Dec 2025 guides"
+ },
+ {
+  "name": "Westover Farmers Market",
+  "area": "Westover, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "1644 N McKinley Rd, Arlington, VA 22205",
+  "lat": 38.8864,
+  "lng": -77.1421,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Field to Table",
+  "url": "https://field2table.org/markets/westover-farmers-market/",
+  "source": "https://field2table.org/markets/westover-farmers-market/",
+  "confidence": "medium",
+  "note": "Westover Library lot; official site says summer and winter hours now both 8-12 (some guides still list 9-1)"
+ },
+ {
+  "name": "Cherrydale Farmers Market",
+  "area": "Cherrydale, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "4100 Vacation Ln, Arlington, VA 22207",
+  "lat": 38.9,
+  "lng": -77.1114,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-04",
+    "to": "11-28"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Field to Table",
+  "url": "https://field2table.org/markets/cherrydale-farmers-market/",
+  "source": "https://field2table.org/markets/cherrydale-farmers-market/",
+  "confidence": "medium",
+  "note": "Dorothy Hamm Middle School lot; site says April-November (exact 2026 open/close dates approximated)"
+ },
+ {
+  "name": "Lubber Run Farmers Market",
+  "area": "Arlington Forest, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "4401 N Henderson Rd, Arlington, VA 22203",
+  "lat": 38.8731,
+  "lng": -77.113,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-04",
+    "to": "11-28"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Field to Table",
+  "url": "https://field2table.org/markets/lubber-run-farmers-market/",
+  "source": "https://field2table.org/markets/lubber-run-farmers-market/",
+  "confidence": "medium",
+  "note": "Near Lubber Run Community Center; site says April-November (exact 2026 dates approximated)"
+ },
+ {
+  "name": "Fairlington Farmers Market",
+  "area": "Fairlington, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "3308 S Stafford St, Arlington, VA 22206",
+  "lat": 38.8345,
+  "lng": -77.0875,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-03",
+    "to": "11-22"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Field to Table",
+  "url": "https://field2table.org/markets/fairlington-farmers-market/",
+  "source": "https://field2table.org/markets/fairlington-farmers-market/",
+  "confidence": "high",
+  "note": "Fairlington Community Center"
+ },
+ {
+  "name": "EatLoco Met Park Farmers Market",
+  "area": "Pentagon City / National Landing, Arlington",
+  "state": "VA",
+  "county": "Arlington",
+  "address": "Metropolitan Park, 1330 S Fair St, Arlington, VA 22202",
+  "lat": 38.8614,
+  "lng": -77.0555,
+  "sessions": [
+   {
+    "day": "Tue",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "03-31",
+    "to": "10-27"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "03-28",
+    "to": "10-31"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "EatLoco",
+  "url": "https://www.eatloco.org/metpark",
+  "source": "https://www.eatloco.org/metpark",
+  "confidence": "medium",
+  "note": "Saturday dates from EatLoco site; Tuesday dates from National Landing event calendar (Mar 31-Oct 27)"
+ },
+ {
+  "name": "Old Town Farmers' Market",
+  "area": "Old Town, Alexandria",
+  "state": "VA",
+  "county": "Alexandria (city)",
+  "address": "100 block N Royal St (Tavern Square), Alexandria, VA 22314",
+  "lat": 38.8048,
+  "lng": -77.0437,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "07:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "City of Alexandria",
+  "url": "https://alexandriava.gov/OldTownFarmersMarket",
+  "source": "https://alexandriava.gov/OldTownFarmersMarket",
+  "confidence": "high",
+  "note": "One of the oldest continuously operating markets in the US; temporarily moved from Market Square (301 King St) to N Royal St/Tavern Square courtyard during City Hall renovation (2026-~2028); SNAP match up to $20"
+ },
+ {
+  "name": "Del Ray Farmers' Market",
+  "area": "Del Ray, Alexandria",
+  "state": "VA",
+  "county": "Alexandria (city)",
+  "address": "E Oxford Ave & Mount Vernon Ave, Alexandria, VA 22301",
+  "lat": 38.8268,
+  "lng": -77.0585,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Del Ray Farmers' Market",
+  "url": "https://www.alexandriava.gov/go/2672",
+  "source": "https://www.alexandriava.gov/go/2672",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "West End Farmers' Market",
+  "area": "Ben Brenman Park, Alexandria",
+  "state": "VA",
+  "county": "Alexandria (city)",
+  "address": "Ben Brenman Park, 4800 Brenman Park Dr, Alexandria, VA 22304",
+  "lat": 38.8073,
+  "lng": -77.1159,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "08:30",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "West End Farmers' Market",
+  "url": "https://www.alexandriava.gov/go/2672",
+  "source": "https://www.alexandriava.gov/go/2672",
+  "confidence": "medium",
+  "note": "City lists year-round; some tourism listings still say May-Nov only"
+ },
+ {
+  "name": "Four Mile Run Farmers & Artisans Market",
+  "area": "Arlandria / Del Ray, Alexandria",
+  "state": "VA",
+  "county": "Alexandria (city)",
+  "address": "4109 Mount Vernon Ave, Alexandria, VA 22305",
+  "lat": 38.8432,
+  "lng": -77.064,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "04-19",
+    "to": "12-06"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Four Mile Run Farmers & Artisans Market",
+  "url": "https://4mrmarket.org/",
+  "source": "https://4mrmarket.org/",
+  "confidence": "medium",
+  "note": "Site says soft open Mar 15, full market mid-April to early December; exact 2026 dates approximated; city lists it as closed for season now"
+ },
+ {
+  "name": "Falls Church Farmers Market",
+  "area": "City Hall, Falls Church",
+  "state": "VA",
+  "county": "Falls Church (city)",
+  "address": "300 Park Ave, Falls Church, VA 22046",
+  "lat": 38.8857,
+  "lng": -77.1724,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "City of Falls Church",
+  "url": "https://www.fallschurchva.gov/FarmersMarket",
+  "source": "https://www.fallschurchva.gov/FarmersMarket",
+  "confidence": "high",
+  "note": "City Hall parking lot; winter hours 9-12 Jan-Mar; SNAP & Virginia Fresh Match at select vendors"
+ },
+ {
+  "name": "McCutcheon/Mount Vernon Farmers Market",
+  "area": "Mount Vernon (Sherwood Library), Fairfax County",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Sherwood Regional Library, 2501 Sherwood Hall Ln, Alexandria, VA 22306",
+  "lat": 38.7435,
+  "lng": -77.0749,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-22",
+    "to": "11-25"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Oakmont Farmers Market",
+  "area": "Oakton, Fairfax County",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "3200 Jermantown Rd, Oakton, VA 22124",
+  "lat": 38.8751,
+  "lng": -77.3142,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-06",
+    "to": "10-28"
+   }
+  ],
+  "yearRound": false,
+  "snap": false,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": "County lists 'Oakmont Recreation Center'; 3200 Jermantown Rd is the Oak Marr RECenter site"
+ },
+ {
+  "name": "Wakefield Farmers Market",
+  "area": "Wakefield Park, Annandale",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Wakefield Park, 8100 Braddock Rd, Annandale, VA 22003",
+  "lat": 38.8162,
+  "lng": -77.2224,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "05-06",
+    "to": "10-28"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://fairfaxcounty.gov/parks/farmersmarkets/wakefield",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": "Near Audrey Moore RECenter"
+ },
+ {
+  "name": "Annandale Farmers Market",
+  "area": "Mason District Park, Annandale",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Mason District Park, 6621 Columbia Pike, Annandale, VA 22003",
+  "lat": 38.8358,
+  "lng": -77.1734,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-07",
+    "to": "10-29"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Herndon Farmers Market",
+  "area": "Old Town Herndon",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "700 block Lynn St (by the Red Caboose), Herndon, VA 20170",
+  "lat": 38.9702,
+  "lng": -77.3858,
+  "sessions": [
+   {
+    "day": "Thu",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-07",
+    "to": "10-29"
+   }
+  ],
+  "yearRound": false,
+  "snap": false,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets/herndon",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "McLean Farmers Market",
+  "area": "Lewinsville Park, McLean",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Lewinsville Park, 1659 Chain Bridge Rd, McLean, VA 22101",
+  "lat": 38.9284,
+  "lng": -77.1913,
+  "sessions": [
+   {
+    "day": "Fri",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-01",
+    "to": "10-30"
+   }
+  ],
+  "yearRound": false,
+  "snap": false,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": "Closed May 15, 2026 for McLean Day"
+ },
+ {
+  "name": "Kingstowne Farmers Market",
+  "area": "Kingstowne, Alexandria (Fairfax County)",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Giant parking lot, 5870 Kingstowne Towne Center, Alexandria, VA 22315",
+  "lat": 38.7727,
+  "lng": -77.1371,
+  "sessions": [
+   {
+    "day": "Fri",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "05-01",
+    "to": "10-23"
+   }
+  ],
+  "yearRound": false,
+  "snap": false,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets/kingstowne",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Burke Farmers Market",
+  "area": "Burke Centre VRE, Burke",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "VRE parking lot, 5671 Roberts Pkwy, Burke, VA 22015",
+  "lat": 38.7971,
+  "lng": -77.2983,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-18",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": false,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://fairfaxcounty.gov/parks/farmersmarkets/burke",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Reston Farmers Market",
+  "area": "Lake Anne Village Center, Reston",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "1609-A Washington Plaza N, Reston, VA 20190",
+  "lat": 38.9691,
+  "lng": -77.342,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-25",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Lorton Farmers Market",
+  "area": "Lorton VRE, Lorton",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "VRE parking lot, 8990 Lorton Station Blvd, Lorton, VA 22079",
+  "lat": 38.7152,
+  "lng": -77.2137,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-03",
+    "to": "11-22"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Fairfax County Park Authority",
+  "url": "https://www.fairfaxcounty.gov/parks/farmersmarkets",
+  "source": "https://fairfaxcounty.gov/parks/park-news/2026/fresh-local-back-in-season-farmers-markets-return",
+  "confidence": "high",
+  "note": ""
+ },
+ {
+  "name": "Mosaic FRESHFARM Market",
+  "area": "Mosaic District, Merrifield",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "2920 District Ave, Fairfax, VA 22031",
+  "lat": 38.8714,
+  "lng": -77.2304,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "14:00",
+    "from": "04-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/mosaic",
+  "source": "https://www.freshfarm.org/markets/mosaic",
+  "confidence": "high",
+  "note": "Winter hours 10-2 Jan-Mar; relocates along District Ave on 12/13/26 for the Holiday Market"
+ },
+ {
+  "name": "Reston FRESHFARM Market",
+  "area": "St. John Neumann Church, Reston",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "St. John Neumann Catholic Church, 11900 Lawyers Rd, Reston, VA 20191",
+  "lat": 38.9242,
+  "lng": -77.3583,
+  "sessions": [
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "01-01",
+    "to": "03-31"
+   },
+   {
+    "day": "Wed",
+    "start": "15:00",
+    "end": "19:00",
+    "from": "04-01",
+    "to": "10-31"
+   },
+   {
+    "day": "Wed",
+    "start": "14:00",
+    "end": "18:00",
+    "from": "11-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": true,
+  "operator": "FRESHFARM",
+  "url": "https://www.freshfarm.org/markets/reston",
+  "source": "https://www.freshfarm.org/markets/reston",
+  "confidence": "high",
+  "note": "Year-round; 3-7pm Apr-Oct, 2-6pm Nov-Mar"
+ },
+ {
+  "name": "EatLoco Reston Market at Halley Rise",
+  "area": "Halley Rise / Reston Town Center Metro, Reston",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Halley Rise, 2001 Edmund Halley Dr, Reston, VA 20190",
+  "lat": 38.9508,
+  "lng": -77.3616,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "03-29",
+    "to": "11-22"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "EatLoco",
+  "url": "https://www.eatloco.org/",
+  "source": "https://www.ffxnow.com/2026/02/26/large-scale-farmers-market-to-open-near-reston-town-center-metro/",
+  "confidence": "medium",
+  "note": "New in 2026; parking lot near Reston Pkwy & Sunrise Valley Dr; season ends week before Thanksgiving"
+ },
+ {
+  "name": "Vienna Farmers Market",
+  "area": "Vienna Community Center, Vienna",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "Vienna Community Center, 120 Cherry St SE, Vienna, VA 22180",
+  "lat": 38.9005,
+  "lng": -77.2597,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-02",
+    "to": "10-31"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Optimist Club of Greater Vienna",
+  "url": "https://marketspread.com/market/15536/vienna-optimists-farmers-market/",
+  "source": "https://www.ffxnow.com/2026/05/01/vienna-farmers-market-returns-tomorrow-with-native-plant-sale/",
+  "confidence": "high",
+  "note": "Community Center parking lot"
+ },
+ {
+  "name": "Fairfax Saturday Farmers Market",
+  "area": "Old Town Fairfax, Fairfax City",
+  "state": "VA",
+  "county": "Fairfax (city)",
+  "address": "10500 Page Ave, Fairfax, VA 22030",
+  "lat": 38.846,
+  "lng": -77.3088,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "05-09",
+    "to": "10-31"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Community Farmers Market (Downtown Fairfax)",
+  "url": "https://marketspread.com/market/12647/the-community-farmers-market",
+  "source": "https://outandaboutfairfax.beehiiv.com/p/2026-out-about-fairfax-farmers-market-guide",
+  "confidence": "medium",
+  "note": "Also called Fairfax Community Farmers Market / Old Town Fairfax Saturday Market; SNAP per 2024 listing"
+ },
+ {
+  "name": "Clifton Farmers Market",
+  "area": "Clifton",
+  "state": "VA",
+  "county": "Fairfax",
+  "address": "The Clifton House, 12644 Chapel Rd, Clifton, VA 20124",
+  "lat": 38.7812,
+  "lng": -77.3851,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "04-26",
+    "to": "11-01"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Clifton Farmers Market",
+  "url": "https://www.instagram.com/cliftonfarmersmarket/",
+  "source": "https://www.ffxnow.com/events/clifton-farmers-market-22872/",
+  "confidence": "medium",
+  "note": "Behind the post office; no market Oct 11 (Clifton Day)"
+ },
+ {
+  "name": "Leesburg Farmers Market",
+  "area": "Virginia Village, Leesburg",
+  "state": "VA",
+  "county": "Loudoun",
+  "address": "Virginia Village Shopping Center, 30 Catoctin Cir SE, Leesburg, VA 20175",
+  "lat": 39.1071,
+  "lng": -77.5652,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "01-01",
+    "to": "04-30"
+   },
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "12:00",
+    "from": "05-01",
+    "to": "10-31"
+   },
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "11-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "Loudoun Valley Homegrown Markets Cooperative",
+  "url": "https://www.loudounfarmersmarkets.org/leesburg-saturday",
+  "source": "https://www.loudounfarmersmarkets.org/leesburg-saturday",
+  "confidence": "medium",
+  "note": "Year-round; winter hours 9-12 Nov-Apr (official); summer 8-12 May-Oct per guides"
+ },
+ {
+  "name": "Cascades Farmers Market",
+  "area": "Cascades, Sterling",
+  "state": "VA",
+  "county": "Loudoun",
+  "address": "Loudoun County Senior Center lot, 21060 Whitfield Pl, Sterling, VA 20165",
+  "lat": 39.0321,
+  "lng": -77.3952,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "12:00",
+    "from": "05-03",
+    "to": "10-25"
+   }
+  ],
+  "yearRound": false,
+  "snap": null,
+  "operator": "Loudoun Valley Homegrown Markets Cooperative",
+  "url": "https://www.loudounfarmersmarkets.org/cascades",
+  "source": "https://www.loudounfarmersmarkets.org/cascades",
+  "confidence": "medium",
+  "note": "Site says May-October; exact 2026 dates approximated"
+ },
+ {
+  "name": "EatLoco Farmers Market at Ashbrook",
+  "area": "Ashburn (formerly One Loudoun market)",
+  "state": "VA",
+  "county": "Loudoun",
+  "address": "Christian Fellowship Church lot, 44505 Atwater Dr, Ashburn, VA 20147",
+  "lat": 39.0563,
+  "lng": -77.4612,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "EatLoco",
+  "url": "https://www.eatloco.org/",
+  "source": "https://www.eatloco.org/",
+  "confidence": "medium",
+  "note": "Successor to the One Loudoun farmers market (moved 2024)"
+ },
+ {
+  "name": "EatLoco Farmers Market at Brambleton",
+  "area": "Brambleton Town Center",
+  "state": "VA",
+  "county": "Loudoun",
+  "address": "Olympia Dr & Legacy Dr, Brambleton Town Center, Brambleton, VA 20148",
+  "lat": 38.9833,
+  "lng": -77.537,
+  "sessions": [
+   {
+    "day": "Sun",
+    "start": "09:00",
+    "end": "13:00",
+    "from": "01-01",
+    "to": "12-31"
+   }
+  ],
+  "yearRound": true,
+  "snap": null,
+  "operator": "EatLoco",
+  "url": "https://eatloco.org/brambleton",
+  "source": "https://www.eatloco.org/",
+  "confidence": "medium",
+  "note": "Exact street address not confirmed for 2026"
+ },
+ {
+  "name": "Historic Manassas Farmers Market",
+  "area": "Old Town Manassas",
+  "state": "VA",
+  "county": "Manassas (city)",
+  "address": "Prince William St parking lot, 9024 Prince William St, Manassas, VA 20110",
+  "lat": 38.75,
+  "lng": -77.4694,
+  "sessions": [
+   {
+    "day": "Sat",
+    "start": "10:00",
+    "end": "14:00",
+    "from": "01-17",
+    "to": "03-21"
+   },
+   {
+    "day": "Thu",
+    "start": "08:00",
+    "end": "13:00",
+    "from": "04-09",
+    "to": "10-29"
+   },
+   {
+    "day": "Sat",
+    "start": "08:00",
+    "end": "13:00",
+    "from": "04-11",
+    "to": "11-21"
+   }
+  ],
+  "yearRound": false,
+  "snap": true,
+  "operator": "Historic Manassas Inc.",
+  "url": "https://historicmanassas.org/farmers-market",
+  "source": "https://historicmanassas.org/farmers-market",
+  "confidence": "high",
+  "note": "Thursday market at Harris Pavilion, 9201 Center St; winter Sat market (10-2, Jan-Mar) at Water Tower lot, 9116 Prince William St; 2027 winter market Jan 16-Mar 20"
+ }
+]

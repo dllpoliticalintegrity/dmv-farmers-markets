@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMV farmers markets</title>
+<meta name="claude:search" content="An interactive map and calendar of farmers markets in Washington DC, suburban Maryland and Northern Virginia. Pick a day to see which markets are open and their hours, filter by state, year-round markets or SNAP, and browse every market's season on a year timeline. A market finder and schedule in deep green with tomato-red markers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#16231a,#e8efe5);--mut:light-dark(#566659,#9fb0a2);
+--band:light-dark(#1d4a2c,#12301c);--bink:#f4f8f1;--acc:light-dark(#d93d25,#ff6b4f);--sq:light-dark(#f2b13a,#e9a92f);
+--soft:light-dark(#f0f5ec,#17231a);--line:light-dark(#d6dfd2,#2a3b2e);
+--land:light-dark(#eaf0e1,#1b2a1f);--dc:light-dark(#dfe8d2,#22362a);--water:light-dark(#b9d6e2,#0b2733);--road:light-dark(#cdb592,#5d5140);--bdr:light-dark(#b7c5ae,#34493a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sq);outline-offset:2px}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:var(--bink);padding-bottom:clamp(20px,2.5vw,32px)}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(34px,5vw,52px)}
+header p{margin:8px 0 0;max-width:60ch;opacity:.9}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div{font-size:14px;opacity:.9}
+.stats b{display:block;font:700 clamp(28px,3.5vw,40px)/1 "Zilla Slab",Georgia,serif;color:var(--sq)}
+nav{display:flex;gap:20px;margin-top:14px;font-weight:600;font-size:15px}
+nav a{text-decoration:none;border-bottom:2px solid transparent;padding-block:6px}
+nav a:hover{border-color:var(--sq)}
+#finder{padding-top:20px}
+.week{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.week button{flex:1 0 92px;min-height:60px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer}
+.week button b{display:block;font-size:15px}
+.week button span{font-size:13px;color:var(--mut)}
+.week button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.week button[aria-pressed=true] span{color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{min-height:44px;min-width:52px;padding:0 16px;border:0;background:none;cursor:pointer;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--band);color:var(--bink)}
+#q{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);width:min(260px,100%)}
+label.ck{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+label.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;height:min(72vh,680px)}
+#map{height:100%;border-radius:14px;border:1px solid var(--line)}
+.leaflet-container{background:var(--water);font:inherit}
+.cty{fill:var(--land);fill-opacity:1;stroke:var(--bdr);stroke-width:1}
+.cty.dc{fill:var(--dc)}
+.riv{stroke:var(--water);fill:none;stroke-opacity:1}
+.rd{stroke:var(--road);fill:none;stroke-opacity:.9;stroke-linecap:round}
+.mk{fill:var(--bg);stroke:var(--mut);stroke-width:2;fill-opacity:1;stroke-opacity:.9}
+.mk.open{fill:var(--acc);stroke:var(--bg);stroke-width:2}
+.mk.sel{stroke:var(--sq);stroke-width:4}
+.mk.gone{display:none}
+.lbl{font:600 13px/1.1 "Public Sans",sans-serif;color:var(--mut);white-space:nowrap;text-align:center;pointer-events:none;transform:translate(-50%,-50%)}
+.lbl.st{font:700 20px/1 "Zilla Slab",serif;opacity:.55}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--bg);color:var(--ink)}
+.leaflet-popup-content{margin:14px 16px;font-size:14px;line-height:1.45}
+.leaflet-popup-content h3{font-size:20px;margin-bottom:4px}
+.leaflet-bar a,.leaflet-bar a:hover{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--bg) 80%,transparent)!important;color:var(--mut)}
+.leaflet-control-attribution a{color:var(--mut)}
+.pop p{margin:4px 0}
+.pop ul{margin:6px 0;padding-left:18px}
+.links{display:flex;gap:14px;margin-top:8px;font-weight:600}
+.side{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.side>div:first-child{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.side h2{font-size:26px}
+.side .sub{color:var(--mut);font-size:15px;margin-top:4px}
+#list{overflow-y:auto;flex:1;padding:6px}
+.it{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;cursor:pointer}
+.it:hover,.it.sel{background:var(--bg)}
+.it.sel{box-shadow:inset 0 0 0 2px var(--acc)}
+.it time{font-weight:700;font-size:14px;color:var(--acc)}
+.it b{display:block;font-size:16px;line-height:1.25}
+.it small{font-size:13px;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;background:color-mix(in srgb,var(--sq) 30%,transparent);margin:4px 6px 0 0}
+.empty{padding:18px;color:var(--mut)}
+#cal{background:var(--soft)}
+.calg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.calh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.calh h2{font-size:clamp(28px,3.5vw,40px);flex:1}
+.calh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:20px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-size:13px;font-weight:700;color:var(--mut);padding:0 4px}
+.day{min-height:clamp(54px,8vw,84px);border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;background:color-mix(in srgb,var(--acc) calc(var(--h)*100%),var(--bg))}
+.day b{font-size:15px}
+.day span{font-size:13px}
+.day.hot{color:#fff}
+.day.past{opacity:.45}
+.day.today b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.day[aria-pressed=true]{outline:3px solid var(--sq);outline-offset:1px}
+.pad{visibility:hidden}
+.bars h3{font-size:22px;margin-bottom:6px}
+.bars p{color:var(--mut);font-size:15px;margin:0 0 14px}
+.bar{display:grid;grid-template-columns:3em minmax(0,1fr) 2em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:22px;border-radius:4px;background:var(--band)}
+.bar.top i{background:var(--acc)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+#all h2{font-size:clamp(28px,3.5vw,40px)}
+#all .intro{color:var(--mut);margin:8px 0 18px;max-width:70ch}
+.tl{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:0 20px}
+.tl .hd{position:relative;height:22px;font-size:13px;color:var(--mut);grid-column:2}
+.tl .hd span{position:absolute;top:0}
+.row{display:contents}
+.row>button{border:0;background:none;text-align:left;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.row>button b{display:block;font-size:15px;line-height:1.3}
+.row>button small{font-size:13px;color:var(--mut)}
+.trk{position:relative;border-top:1px solid var(--line);min-height:48px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),var(--line) calc(100%/12 - 1px) calc(100%/12))}
+.trk i{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:3px;background:var(--band)}
+.trk.yr i{background:var(--acc)}
+.trk .now{position:absolute;top:0;bottom:0;width:2px;background:var(--sq)}
+.st-h{grid-column:1/-1;font:700 20px/1.2 "Zilla Slab",serif;padding:22px 0 8px}
+footer{background:var(--band);color:var(--bink);font-size:15px}
+footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:58vh;min-height:340px}.side{max-height:70vh}.calg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.m3,.day span i{display:none}.tl{grid-template-columns:minmax(0,1fr)}.tl .hd{grid-column:1}.row>button{padding-bottom:2px}.trk{border-top:0;min-height:30px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>DMV farmers markets</h1>
+   <p>Where and when to buy straight from local farms in DC, suburban Maryland and Northern Virginia. Pick a day to see what's open.</p>
+   <nav><a href="#finder">Map</a><a href="#cal">Calendar</a><a href="#all">All markets</a></nav>
+  </div>
+  <div class="stats" id="stats"></div>
+ </div>
+</header>
+
+<section class="band" id="finder">
+ <div class="wrap">
+  <div class="week" id="week" aria-label="Next seven days"></div>
+  <div class="filters">
+   <div class="seg" id="states" role="group" aria-label="States"><button data-s="DC">DC</button><button data-s="MD">MD</button><button data-s="VA">VA</button></div>
+   <input id="q" type="search" placeholder="Search markets or towns" aria-label="Search markets">
+   <label class="ck"><input type="checkbox" id="yr"> Year-round only</label>
+   <label class="ck"><input type="checkbox" id="snap"> Accepts SNAP</label>
+   <label class="ck"><input type="checkbox" id="hide"> Hide closed markets</label>
+  </div>
+  <div class="main">
+   <div id="map" aria-label="Map of markets"></div>
+   <div class="side"><div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div><div id="list"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="cal">
+ <div class="wrap calg">
+  <div>
+   <div class="calh"><button id="prev" aria-label="Previous month">‹</button><h2 id="mtitle"></h2><button id="next" aria-label="Next month">›</button></div>
+   <div class="grid" id="grid"></div>
+  </div>
+  <div class="bars" id="bars"></div>
+ </div>
+</section>
+
+<section class="band" id="all">
+ <div class="wrap">
+  <h2>Every market's season</h2>
+  <p class="intro">Bars show when each market runs through the year; red bars are year-round. The yellow line is the selected day. Click a market to find it on the map.</p>
+  <div class="tl" id="tl"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p id="srcnote"></p>
+  <p>Holiday closures, weather cancellations and one-off date changes aren't shown, so check the market's own site before you go. Each market's popup links to its website and the page its schedule came from.</p>
+  <p>Map: county boundaries from the US Census Bureau, highways and the Potomac from Natural Earth.</p>
+ </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>/*DATA*/</script>
+<script>
+{
+const M=window.MARKETS,G=window.GEO;
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const DAYL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
+const today=new Date();today.setHours(0,0,0,0);
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const same=(a,b)=>a.getTime()===b.getTime();
+const st={date:new Date(today),sts:new Set(['DC','MD','VA']),q:'',yr:false,snap:false,hide:false,ym:[today.getFullYear(),today.getMonth()],sel:null};
+try{const s=JSON.parse(localStorage.getItem('dmvfm')||'{}');if(Array.isArray(s.sts)&&s.sts.length)st.sts=new Set(s.sts);st.yr=!!s.yr;st.snap=!!s.snap;st.hide=!!s.hide}catch(e){}
+const save=()=>{try{localStorage.setItem('dmvfm',JSON.stringify({sts:[...st.sts],yr:st.yr,snap:st.snap,hide:st.hide}))}catch(e){}};
+
+const pmd=s=>{const[a,b]=s.split('-').map(Number);return a*100+b};
+const md=d=>(d.getMonth()+1)*100+d.getDate();
+const inS=(s,d)=>{const x=md(d),a=pmd(s.from),b=pmd(s.to);return a<=b?x>=a&&x<=b:x>=a||x<=b};
+const on=(m,d)=>m.sessions.filter(s=>s.day===DAYS[d.getDay()]&&inS(s,d));
+const t12=t=>{let[h,mi]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return h+(mi?':'+String(mi).padStart(2,'0'):'')+ap};
+const span=s=>t12(s.start)+'–'+t12(s.end);
+const mdl=s=>{const[a,b]=s.split('-').map(Number);return MONL[a-1].slice(0,3)+' '+b};
+const pass=m=>st.sts.has(m.state)&&(!st.yr||m.yearRound)&&(!st.snap||m.snap===true)&&(!st.q||(m.name+' '+m.area+' '+m.county+' '+m.address).toLowerCase().includes(st.q));
+const openOn=d=>M.filter(m=>pass(m)&&on(m,d).length);
+const dayNames=m=>[...new Set(m.sessions.map(s=>s.day))].sort((a,b)=>DAYS.indexOf(a)-DAYS.indexOf(b));
+const sched=m=>{const seen=new Map();for(const s of m.sessions){const k=s.day+' '+span(s);const r=s.from==='01-01'&&s.to==='12-31'?'year-round':mdl(s.from)+'–'+mdl(s.to);seen.set(k+' · '+r,1)}return[...seen.keys()]};
+M.forEach((m,i)=>m.id=i);
+
+/* map */
+const map=L.map('map',{zoomSnap:.25,minZoom:8,maxZoom:14,maxBounds:[[38.2,-78.1],[39.75,-76.1]],maxBoundsViscosity:.8});
+map.fitBounds(L.latLngBounds(M.map(m=>[m.lat,m.lng])),{padding:[24,24],maxZoom:11});
+map.attributionControl.setPrefix('').addAttribution('US Census · Natural Earth');
+L.geoJSON(G.cty,{interactive:false,style:f=>({className:'cty'+(f.properties.st==='DC'?' dc':'')})}).addTo(map);
+L.geoJSON(G.riv,{interactive:false,style:{className:'riv',weight:4}}).addTo(map);
+L.geoJSON(G.rd,{interactive:false,style:f=>({className:'rd',weight:f.properties.type==='Beltway'?3.5:2})}).addTo(map);
+const LB={'11001':'Washington','24031':'Montgomery','24033':"Prince George's",'51059':'Fairfax','51107':'Loudoun','51153':'Prince William','24027':'Howard','24003':'Anne Arundel','24021':'Frederick','24017':'Charles','51013':'Arlington'};
+L.geoJSON(G.cty,{filter:f=>LB[f.properties.id]}).eachLayer(l=>{L.marker(l.getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl">'+esc(LB[l.feature.properties.id])+'</div>',iconSize:[0,0]})}).addTo(map)});
+[['Maryland',[39.42,-77.02]],['Virginia',[38.62,-77.62]]].forEach(([t,p])=>L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl st">'+t+'</div>',iconSize:[0,0]})}).addTo(map));
+const mk=M.map(m=>{const c=L.circleMarker([m.lat,m.lng],{radius:8,className:'mk'}).addTo(map);c.bindPopup(()=>pop(m),{maxWidth:300,autoPanPadding:[30,30]});c.on('click',()=>select(m.id,false));c.bindTooltip(m.name,{direction:'top',offset:[0,-8]});return c});
+map.on('popupclose',()=>{st.sel=null;paintSel()});
+
+function pop(m){
+ const now=on(m,st.date);
+ const d=DAYL[st.date.getDay()]+', '+MONL[st.date.getMonth()].slice(0,3)+' '+st.date.getDate();
+ return '<div class="pop"><h3>'+esc(m.name)+'</h3><p>'+esc(m.area)+'</p>'+
+ '<p><b>'+(now.length?'Open '+esc(d)+': '+now.map(span).join(', '):'Closed '+esc(d))+'</b></p>'+
+ '<ul>'+sched(m).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>'+
+ (m.note?'<p>'+esc(m.note)+'</p>':'')+(m.confidence!=='high'?'<p><i>Hours or season dates only partly confirmed; check before you go.</i></p>':'')+
+ '<p>'+esc(m.address)+(m.snap?' · Accepts SNAP':'')+'</p>'+
+ '<div class="links">'+(url(m.url)?'<a href="'+url(m.url)+'" target="_blank" rel="noopener">Website</a>':'')+
+ '<a href="https://www.google.com/maps/dir/?api=1&destination='+m.lat+','+m.lng+'" target="_blank" rel="noopener">Directions</a>'+
+ (url(m.source)&&m.source!==m.url?'<a href="'+url(m.source)+'" target="_blank" rel="noopener">Schedule source</a>':'')+'</div></div>';
+}
+function select(id,fly){
+ st.sel=id;const m=M[id];
+ if(fly){map.flyTo([m.lat,m.lng],Math.max(map.getZoom(),12),{duration:.6});setTimeout(()=>mk[id].openPopup(),650)}
+ paintSel();
+ const el=document.querySelector('.it[data-id="'+id+'"]');if(el)el.scrollIntoView({block:'nearest'});
+}
+function paintSel(){
+ mk.forEach((c,i)=>{const e=c.getElement();if(e)e.classList.toggle('sel',i===st.sel);if(i===st.sel)c.bringToFront()});
+ document.querySelectorAll('.it').forEach(b=>b.classList.toggle('sel',+b.dataset.id===st.sel));
+}
+
+/* renderers */
+function stats(){
+ const yr=M.filter(m=>m.yearRound).length,o=M.filter(m=>on(m,today).length).length;
+ $('#stats').innerHTML=[[M.length,'markets mapped'],[yr,'run year-round'],[o,'open today']].map(([n,t])=>'<div><b>'+n+'</b>'+t+'</div>').join('');
+}
+function week(){
+ $('#week').innerHTML=[...Array(7)].map((_,i)=>{const d=addD(today,i),n=openOn(d).length;
+  return '<button data-t="'+d.getTime()+'" aria-pressed="'+same(d,st.date)+'"><b>'+(i?DAYS[d.getDay()]+' '+d.getDate():'Today')+'</b><span>'+n+' open</span></button>'}).join('');
+}
+function markers(){
+ M.forEach((m,i)=>{const e=mk[i].getElement();if(!e)return;const p=pass(m),o=p&&on(m,st.date).length>0;
+  e.classList.toggle('open',o);e.classList.toggle('gone',!p||(st.hide&&!o));if(o)mk[i].bringToFront()});
+ paintSel();
+}
+function list(){
+ const d=st.date,rows=openOn(d).flatMap(m=>on(m,d).map(s=>({m,s}))).sort((a,b)=>a.s.start.localeCompare(b.s.start)||a.m.name.localeCompare(b.m.name));
+ const n=new Set(rows.map(r=>r.m.id)).size;
+ $('#dtitle').textContent=(same(d,today)?'Today, ':'')+DAYL[d.getDay()]+' '+MONL[d.getMonth()]+' '+d.getDate();
+ $('#dsub').textContent=n?n+(n===1?' market':' markets')+' open'+(st.sts.size<3||st.q||st.yr||st.snap?' with your filters':''):'No markets open';
+ $('#list').innerHTML=rows.length?rows.map(({m,s})=>'<button class="it" data-id="'+m.id+'"><time>'+esc(span(s))+'</time><span><b>'+esc(m.name)+'</b><small>'+esc(m.area)+'</small><br>'+
+  (m.yearRound?'<span class="tag">Year-round</span>':'')+(m.snap?'<span class="tag">SNAP</span>':'')+'</span></button>').join('')
+  :'<div class="empty">Nothing in your filters is open this day. Most seasonal markets close between late October and Thanksgiving; Saturdays and Sundays have the most year-round markets. Try another day above or in the calendar.</div>';
+ paintSel();
+}
+function cal(){
+ const[y,mo]=st.ym,first=new Date(y,mo,1),dim=new Date(y,mo+1,0).getDate();
+ $('#mtitle').textContent=MONL[mo]+' '+y;
+ const cnt=[...Array(dim)].map((_,i)=>openOn(new Date(y,mo,i+1)).length),mx=Math.max(1,...cnt);
+ $('#grid').innerHTML=DAYS.map(d=>'<div class="dow">'+d+'</div>').join('')+'<div class="pad"></div>'.repeat(first.getDay())+
+  cnt.map((n,i)=>{const d=new Date(y,mo,i+1),h=n/mx*.85;
+   return '<button class="day'+(h>.5?' hot':'')+(d<today?' past':'')+(same(d,today)?' today':'')+'" style="--h:'+h.toFixed(3)+'" data-t="'+d.getTime()+'" aria-pressed="'+same(d,st.date)+'" aria-label="'+esc(MONL[mo]+' '+(i+1)+', '+n+' markets open')+'"><b>'+(i+1)+'</b><span>'+n+'<i> open</i></span></button>'}).join('');
+ const per=DAYS.map((_,w)=>{const s=new Set();for(let i=1;i<=dim;i++){const d=new Date(y,mo,i);if(d.getDay()===w)openOn(d).forEach(m=>s.add(m.id))}return s.size});
+ const top=Math.max(...per),bi=per.indexOf(top);
+ $('#bars').innerHTML='<h3>'+(top?DAYL[bi]+'s are market day in '+MONL[mo]:'No markets this month')+'</h3><p>Markets that open at least once on each weekday in '+MONL[mo]+', with your filters.</p>'+
+  per.map((n,w)=>'<div class="bar'+(n===top&&top?' top':'')+'"><span>'+DAYS[w]+'</span><i style="width:'+(top?n/top*100:0)+'%"></i><em>'+n+'</em></div>').join('');
+}
+const doy=s=>{const[a,b]=s.split('-').map(Number);return(Date.UTC(2026,a-1,b)-Date.UTC(2026,0,1))/864e5};
+function tl(){
+ const now=(Date.UTC(2026,st.date.getMonth(),st.date.getDate())-Date.UTC(2026,0,1))/864e5/365*100;
+ const ms=M.filter(pass);let h='<div class="hd">'+MONL.map((m,i)=>'<span style="left:'+(i/12*100)+'%">'+m.slice(0,1)+'<span class="m3">'+m.slice(1,3)+'</span></span>').join('')+'</div>';
+ for(const S of [['DC','Washington, DC'],['MD','Maryland'],['VA','Virginia']]){
+  const g=ms.filter(m=>m.state===S[0]).sort((a,b)=>a.name.localeCompare(b.name));if(!g.length)continue;
+  h+='<div class="st-h">'+S[1]+' · '+g.length+'</div>';
+  h+=g.map(m=>{const segs=[];for(const s of m.sessions){const a=doy(s.from),b=doy(s.to);if(a<=b)segs.push([a,b+1]);else{segs.push([a,365]);segs.push([0,b+1])}}
+   return '<div class="row"><button data-id="'+m.id+'"><b>'+esc(m.name)+'</b><small>'+esc(dayNames(m).join(', ')+' · '+m.area)+'</small></button><div class="trk'+(m.yearRound?' yr':'')+'">'+
+    segs.map(([a,b])=>'<i style="left:'+(a/365*100).toFixed(2)+'%;width:'+((b-a)/365*100).toFixed(2)+'%"></i>').join('')+'<span class="now" style="left:'+now.toFixed(2)+'%"></span></div></div>'}).join('');
+ }
+ $('#tl').innerHTML=ms.length?h:'<p class="empty">No markets match your filters.</p>';
+}
+function all(){week();markers();list();cal();tl()}
+function setDate(d){st.date=d;st.ym=[d.getFullYear(),d.getMonth()];if(st.sel!=null&&mk[st.sel].isPopupOpen())mk[st.sel].setPopupContent(pop(M[st.sel]));all()}
+
+/* events */
+$('#week').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDate(new Date(+b.dataset.t))});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDate(new Date(+b.dataset.t));$('#finder').scrollIntoView({behavior:'smooth'})}});
+$('#prev').addEventListener('click',()=>{let[y,m]=st.ym;m--;if(m<0){m=11;y--}st.ym=[y,m];cal()});
+$('#next').addEventListener('click',()=>{let[y,m]=st.ym;m++;if(m>11){m=0;y++}st.ym=[y,m];cal()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)select(+b.dataset.id,true)});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){$('#finder').scrollIntoView({behavior:'smooth'});select(+b.dataset.id,true)}});
+const sb=[...document.querySelectorAll('#states button')];
+const paintStates=()=>sb.forEach(b=>b.setAttribute('aria-pressed',st.sts.has(b.dataset.s)));
+sb.forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.s;if(st.sts.has(s)&&st.sts.size>1)st.sts.delete(s);else st.sts.add(s);paintStates();save();all()}));
+$('#q').addEventListener('input',e=>{st.q=e.target.value.trim().toLowerCase();all()});
+for(const k of ['yr','snap','hide']){const el=$('#'+k);el.checked=st[k];el.addEventListener('change',()=>{st[k]=el.checked;save();all()})}
+$('#srcnote').textContent=window.DATA_NOTE||'';
+paintStates();stats();all();
+new ResizeObserver(()=>map.invalidateSize()).observe($('#map'));
+}
+</script>
+</body>
+</html>
