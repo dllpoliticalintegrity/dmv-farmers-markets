@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DMV farmers markets</title>
-<meta name="claude:search" content="An interactive map and calendar of farmers markets in Washington DC, suburban Maryland and Northern Virginia. Pick a day to see which markets are open and their hours, filter by state, year-round markets or SNAP, and browse every market's season on a year timeline. A market finder and schedule in deep green with tomato-red markers.">
+<meta name="claude:search" content="An interactive map and calendar of farmers markets in Washington DC, suburban Maryland and Northern Virginia. Pick a day to see which markets are open and their hours, filter by state, year-round markets or SNAP, find the markets nearest you on a street map, and browse every market's season on a year timeline. A market finder and schedule in deep green with tomato-red markers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -53,6 +53,16 @@ label.ck input{width:20px;height:20px;accent-color:var(--acc)}
 .main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;height:min(72vh,680px)}
 #map{height:100%;border-radius:14px;border:1px solid var(--line)}
 .leaflet-container{background:var(--water);font:inherit}
+#map.tiles{background:var(--soft)}
+#map .leaflet-tile-pane{filter:saturate(.55) contrast(.95)}
+#map.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) saturate(.4) brightness(.85) contrast(.9)}
+.me{fill:#2f7de1;stroke:#fff;stroke-width:3;fill-opacity:1}
+.ctl{display:flex;flex-direction:column;border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden;box-shadow:0 2px 8px rgb(0 0 0/.15)}
+.ctl button{min-height:40px;padding:0 14px;border:0;background:var(--bg);color:var(--ink);font:600 14px/1 "Public Sans",sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
+.ctl button+button{border-top:1px solid var(--line)}
+.ctl button:hover{background:var(--soft)}
+.it small.mi{color:var(--ink);font-weight:600}
+.leaflet-tooltip{font:13px/1.35 "Public Sans",sans-serif}
 .cty{fill:var(--land);fill-opacity:1;stroke:var(--bdr);stroke-width:1}
 .cty.dc{fill:var(--dc)}
 .riv{stroke:var(--water);fill:none;stroke-opacity:1}
@@ -178,7 +188,7 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
  <div class="wrap">
   <p id="srcnote"></p>
   <p>Holiday closures, weather cancellations and one-off date changes aren't shown, so check the market's own site before you go. Each market's popup links to its website and the page its schedule came from.</p>
-  <p>Map: county boundaries from the US Census Bureau, highways and the Potomac from Natural Earth.</p>
+  <p>Street map &copy; OpenStreetMap contributors. Where street tiles can't load, the map falls back to US Census county boundaries with highways and the Potomac from Natural Earth.</p>
  </div>
 </footer>
 
@@ -196,7 +206,7 @@ const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
 const today=new Date();today.setHours(0,0,0,0);
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const same=(a,b)=>a.getTime()===b.getTime();
-const st={date:new Date(today),sts:new Set(['DC','MD','VA']),q:'',yr:false,snap:false,hide:false,ym:[today.getFullYear(),today.getMonth()],sel:null};
+const st={date:new Date(today),sts:new Set(['DC','MD','VA']),q:'',yr:false,snap:false,hide:false,ym:[today.getFullYear(),today.getMonth()],sel:null,me:null};
 try{const s=JSON.parse(localStorage.getItem('dmvfm')||'{}');if(Array.isArray(s.sts)&&s.sts.length)st.sts=new Set(s.sts);st.yr=!!s.yr;st.snap=!!s.snap;st.hide=!!s.hide}catch(e){}
 const save=()=>{try{localStorage.setItem('dmvfm',JSON.stringify({sts:[...st.sts],yr:st.yr,snap:st.snap,hide:st.hide}))}catch(e){}};
 
@@ -216,15 +226,39 @@ M.forEach((m,i)=>m.id=i);
 /* map */
 const map=L.map('map',{zoomSnap:.25,minZoom:8,maxZoom:14,maxBounds:[[38.2,-78.1],[39.75,-76.1]],maxBoundsViscosity:.8});
 map.fitBounds(L.latLngBounds(M.map(m=>[m.lat,m.lng])),{padding:[24,24],maxZoom:11});
-map.attributionControl.setPrefix('').addAttribution('US Census · Natural Earth');
-L.geoJSON(G.cty,{interactive:false,style:f=>({className:'cty'+(f.properties.st==='DC'?' dc':'')})}).addTo(map);
-L.geoJSON(G.riv,{interactive:false,style:{className:'riv',weight:4}}).addTo(map);
-L.geoJSON(G.rd,{interactive:false,style:f=>({className:'rd',weight:f.properties.type==='Beltway'?3.5:2})}).addTo(map);
+map.attributionControl.setPrefix('');
+/* drawn base map: shown until street tiles load, and kept where they can't (e.g. inside claude.ai) */
+const base=L.layerGroup({attribution:'US Census · Natural Earth'}).addTo(map);
+map.attributionControl.addAttribution('US Census · Natural Earth');
+L.geoJSON(G.cty,{interactive:false,style:f=>({className:'cty'+(f.properties.st==='DC'?' dc':'')})}).addTo(base);
+L.geoJSON(G.riv,{interactive:false,style:{className:'riv',weight:4}}).addTo(base);
+L.geoJSON(G.rd,{interactive:false,style:f=>({className:'rd',weight:f.properties.type==='Beltway'?3.5:2})}).addTo(base);
 const LB={'11001':'Washington','24031':'Montgomery','24033':"Prince George's",'51059':'Fairfax','51107':'Loudoun','51153':'Prince William','24027':'Howard','24003':'Anne Arundel','24021':'Frederick','24017':'Charles','51013':'Arlington'};
-L.geoJSON(G.cty,{filter:f=>LB[f.properties.id]}).eachLayer(l=>{L.marker(l.getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl">'+esc(LB[l.feature.properties.id])+'</div>',iconSize:[0,0]})}).addTo(map)});
-[['Maryland',[39.42,-77.02]],['Virginia',[38.62,-77.62]]].forEach(([t,p])=>L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl st">'+t+'</div>',iconSize:[0,0]})}).addTo(map));
-const mk=M.map(m=>{const c=L.circleMarker([m.lat,m.lng],{radius:8,className:'mk'}).addTo(map);c.bindPopup(()=>pop(m),{maxWidth:300,autoPanPadding:[30,30]});c.on('click',()=>select(m.id,false));c.bindTooltip(m.name,{direction:'top',offset:[0,-8]});return c});
+L.geoJSON(G.cty,{filter:f=>LB[f.properties.id]}).eachLayer(l=>{L.marker(l.getBounds().getCenter(),{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl">'+esc(LB[l.feature.properties.id])+'</div>',iconSize:[0,0]})}).addTo(base)});
+/* street map tiles, light or dark to match the page */
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+
+let tilesOk=false,tileFails=0;
+const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+tiles.on('tileload',()=>{if(tilesOk)return;tilesOk=true;map.removeLayer(base);map.attributionControl.removeAttribution('US Census · Natural Earth');map.setMaxZoom(18);$('#map').classList.add('tiles')});
+tiles.on('tileerror',()=>{if(!tilesOk&&++tileFails>=4)map.removeLayer(tiles)});
+const retheme=()=>$('#map').classList.toggle('dk',isDark());retheme();
+new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',retheme);
+[['Maryland',[39.42,-77.02]],['Virginia',[38.62,-77.62]]].forEach(([t,p])=>L.marker(p,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div class="lbl st">'+t+'</div>',iconSize:[0,0]})}).addTo(base));
+const mk=M.map(m=>{const c=L.circleMarker([m.lat,m.lng],{radius:8,className:'mk'}).addTo(map);c.bindPopup(()=>pop(m),{maxWidth:300,autoPanPadding:[30,30]});c.on('click',()=>select(m.id,false));c.bindTooltip(()=>{const o=on(m,st.date);return '<b>'+esc(m.name)+'</b><br>'+(o.length?esc(o.map(span).join(', ')):'Closed this day')+(st.me?' · '+mi(m)+' mi':'')},{direction:'top',offset:[0,-8]});return c});
 map.on('popupclose',()=>{st.sel=null;paintSel()});
+const mi=m=>(map.distance(st.me,[m.lat,m.lng])/1609.34).toFixed(1);
+let meDot=null;
+const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create('div','leaflet-bar ctl');d.innerHTML='<button id="near" type="button">Near me</button><button id="fitopen" type="button">Show open markets</button>';L.DomEvent.disableClickPropagation(d);return d}});
+map.addControl(new Ctl({position:'topright'}));
+$('#near').addEventListener('click',()=>{$('#near').textContent='Locating…';map.locate({enableHighAccuracy:false,timeout:10000,maximumAge:300000})});
+map.on('locationfound',e=>{st.me=e.latlng;$('#near').textContent='Near me';
+ if(meDot)meDot.setLatLng(e.latlng);else meDot=L.circleMarker(e.latlng,{radius:8,className:'me',interactive:false}).addTo(map);
+ const near=openOn(st.date).sort((a,b)=>map.distance(st.me,[a.lat,a.lng])-map.distance(st.me,[b.lat,b.lng])).slice(0,3);
+ map.flyToBounds(L.latLngBounds([e.latlng,...near.map(m=>[m.lat,m.lng])]),{padding:[40,40],maxZoom:13,duration:.6});list()});
+map.on('locationerror',()=>{$('#near').textContent='Location unavailable';setTimeout(()=>$('#near').textContent='Near me',3000)});
+$('#fitopen').addEventListener('click',()=>{const o=openOn(st.date);if(o.length)map.flyToBounds(L.latLngBounds(o.map(m=>[m.lat,m.lng])),{padding:[30,30],maxZoom:13,duration:.6})});
 
 function pop(m){
  const now=on(m,st.date);
@@ -264,11 +298,11 @@ function markers(){
  paintSel();
 }
 function list(){
- const d=st.date,rows=openOn(d).flatMap(m=>on(m,d).map(s=>({m,s}))).sort((a,b)=>a.s.start.localeCompare(b.s.start)||a.m.name.localeCompare(b.m.name));
+ const d=st.date,rows=openOn(d).flatMap(m=>on(m,d).map(s=>({m,s}))).sort((a,b)=>st.me?map.distance(st.me,[a.m.lat,a.m.lng])-map.distance(st.me,[b.m.lat,b.m.lng])||a.s.start.localeCompare(b.s.start):a.s.start.localeCompare(b.s.start)||a.m.name.localeCompare(b.m.name));
  const n=new Set(rows.map(r=>r.m.id)).size;
  $('#dtitle').textContent=(same(d,today)?'Today, ':'')+DAYL[d.getDay()]+' '+MONL[d.getMonth()]+' '+d.getDate();
- $('#dsub').textContent=n?n+(n===1?' market':' markets')+' open'+(st.sts.size<3||st.q||st.yr||st.snap?' with your filters':''):'No markets open';
- $('#list').innerHTML=rows.length?rows.map(({m,s})=>'<button class="it" data-id="'+m.id+'"><time>'+esc(span(s))+'</time><span><b>'+esc(m.name)+'</b><small>'+esc(m.area)+'</small><br>'+
+ $('#dsub').textContent=n?n+(n===1?' market':' markets')+' open'+(st.sts.size<3||st.q||st.yr||st.snap?' with your filters':'')+(st.me?', nearest first':''):'No markets open';
+ $('#list').innerHTML=rows.length?rows.map(({m,s})=>'<button class="it" data-id="'+m.id+'"><time>'+esc(span(s))+'</time><span><b>'+esc(m.name)+'</b><small>'+esc(m.area)+'</small>'+(st.me?' <small class="mi">· '+mi(m)+' mi</small>':'')+'<br>'+
   (m.yearRound?'<span class="tag">Year-round</span>':'')+(m.snap?'<span class="tag">SNAP</span>':'')+'</span></button>').join('')
   :'<div class="empty">Nothing in your filters is open this day. Most seasonal markets close between late October and Thanksgiving; Saturdays and Sundays have the most year-round markets. Try another day above or in the calendar.</div>';
  paintSel();

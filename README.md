@@ -11,7 +11,7 @@ Pick a day to see which markets are open and when. Filter by state, by name or t
 | `index.html` | The built site: one self-contained page you can host anywhere, such as GitHub Pages. |
 | `src/index.html` | Page template. The `/*DATA*/` marker is where the data goes. |
 | `data/markets.json` | Market data: name, location, sessions, season, SNAP, links, confidence. |
-| `data/geo.json` | Base-map shapes: county boundaries (US Census), highways and the Potomac (Natural Earth). |
+| `data/geo.json` | Fallback map shapes: county boundaries (US Census), highways and the Potomac (Natural Earth). Shown when OpenStreetMap tiles can't load, as inside a claude.ai artifact. |
 | `data/note.txt` | The data-source line shown in the footer. |
 | `build.js` | Puts the data into the template and writes `index.html`. |
 
