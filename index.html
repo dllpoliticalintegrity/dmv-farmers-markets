@@ -59,7 +59,15 @@ nav a:hover{border-color:var(--sq)}
 .week button span{font-size:13px;color:var(--mut)}
 .week button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 .week button[aria-pressed=true] span{color:#fff}
-.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0}
+.dayh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
+.dayh h2{font-size:clamp(26px,3vw,34px)}
+.dayh .sub{color:var(--mut);font-size:15px;margin-top:4px}
+#ftog{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;cursor:pointer;display:flex;gap:8px;align-items:center}
+#ftog[aria-expanded=true]{background:var(--band);color:var(--bink);border-color:var(--band)}
+#ftog em{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:0 8px;font-size:13px;line-height:1.6}
+#ftog svg{width:18px;height:18px}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 14px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.filters[hidden],#ftog em[hidden],#more[hidden]{display:none}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
 .seg button{min-height:44px;min-width:52px;padding:0 16px;border:0;background:none;cursor:pointer;font-weight:600}
 .seg button+button{border-left:1px solid var(--line)}
@@ -67,8 +75,7 @@ nav a:hover{border-color:var(--sq)}
 #q{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:999px;padding:0 16px;background:var(--bg);width:min(260px,100%)}
 label.ck{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
 label.ck input{width:20px;height:20px;accent-color:var(--acc)}
-.main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;height:min(72vh,680px)}
-#map{height:100%;border-radius:14px;border:1px solid var(--line)}
+#map{height:min(68vh,640px);margin-top:24px;border-radius:14px;border:1px solid var(--line)}
 .leaflet-container{background:var(--water);font:inherit}
 #map.tiles{background:var(--soft)}
 #map .leaflet-tile-pane{filter:saturate(.55) contrast(.95)}
@@ -99,13 +106,12 @@ label.ck input{width:20px;height:20px;accent-color:var(--acc)}
 .pop p{margin:4px 0}
 .pop ul{margin:6px 0;padding-left:18px}
 .links{display:flex;gap:14px;margin-top:8px;font-weight:600}
-.side{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
-.side>div:first-child{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
-.side h2{font-size:26px}
-.side .sub{color:var(--mut);font-size:15px;margin-top:4px}
-#list{overflow-y:auto;flex:1;padding:6px}
-.it{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:4px 12px;width:100%;text-align:left;border:0;background:none;padding:11px 12px;border-radius:10px;cursor:pointer}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.it{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:4px 12px;width:100%;text-align:left;border:1px solid var(--line);background:var(--soft);padding:12px 14px;border-radius:12px;cursor:pointer}
 .it:hover,.it.sel{background:var(--bg)}
+#more{margin-top:12px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-weight:600;cursor:pointer}
+.empty{grid-column:1/-1}
+.tabs{display:none}
 .it.sel{box-shadow:inset 0 0 0 2px var(--acc)}
 .it time{font-weight:700;font-size:14px;color:var(--acc)}
 .it b{display:block;font-size:16px;line-height:1.25}
@@ -149,8 +155,16 @@ label.ck input{width:20px;height:20px;accent-color:var(--acc)}
 .st-h{grid-column:1/-1;font:700 20px/1.2 "Zilla Slab",serif;padding:22px 0 8px}
 footer{background:var(--band);color:var(--bink);font-size:15px}
 footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
-@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr);height:auto}#map{height:58vh;min-height:340px}.side{max-height:70vh}.calg{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.m3,.day span i{display:none}.tl{grid-template-columns:minmax(0,1fr)}.tl .hd{grid-column:1}.row>button{padding-bottom:2px}.trk{border-top:0;min-height:30px}}
+@media(max-width:860px){#map{height:60vh;min-height:340px}.calg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ header nav{display:none}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+ .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:1100;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgb(0 0 0/.08)}
+ .tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:60px;font-size:13px;font-weight:600;text-decoration:none;color:var(--mut)}
+ .tabs a.on{color:var(--acc)}
+ .tabs svg{width:22px;height:22px}
+}
+@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr);gap:2px}.m3,.day span i{display:none}.tl{grid-template-columns:minmax(0,1fr)}.tl .hd{grid-column:1}.row>button{padding-bottom:2px}.trk{border-top:0;min-height:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 </head>
@@ -159,8 +173,8 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
  <div class="wrap">
   <div>
    <h1>DMV farmers markets</h1>
-   <p>Where and when to buy straight from local farms in DC, suburban Maryland and Northern Virginia. Pick a day to see what's open.</p>
-   <nav><a href="#finder">Map</a><a href="#cal">Calendar</a><a href="#all">All markets</a></nav>
+   <p>Market days, hours and seasons across DC, Maryland and Virginia.</p>
+   <nav><a href="#finder">Today</a><a href="#map">Map</a><a href="#cal">Calendar</a><a href="#all">All markets</a></nav>
   </div>
   <div class="stats" id="stats"></div>
  </div>
@@ -169,17 +183,20 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
 <section class="band" id="finder">
  <div class="wrap">
   <div class="week" id="week" aria-label="Next seven days"></div>
-  <div class="filters">
+  <div class="dayh">
+   <div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div>
+   <button id="ftog" type="button" aria-expanded="false" aria-controls="filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filters<em id="fcount" hidden></em></button>
+  </div>
+  <div class="filters" id="filters" hidden>
    <div class="seg" id="states" role="group" aria-label="States"><button data-s="DC">DC</button><button data-s="MD">MD</button><button data-s="VA">VA</button></div>
    <input id="q" type="search" placeholder="Search markets or towns" aria-label="Search markets">
    <label class="ck"><input type="checkbox" id="yr"> Year-round only</label>
    <label class="ck"><input type="checkbox" id="snap"> Accepts SNAP</label>
    <label class="ck"><input type="checkbox" id="hide"> Hide closed markets</label>
   </div>
-  <div class="main">
-   <div id="map" aria-label="Map of markets"></div>
-   <div class="side"><div><h2 id="dtitle"></h2><div class="sub" id="dsub"></div></div><div id="list"></div></div>
-  </div>
+  <div id="list"></div>
+  <button id="more" type="button" hidden></button>
+  <div id="map" aria-label="Map of markets"></div>
  </div>
 </section>
 
@@ -201,6 +218,7 @@ footer p{margin:0 0 10px;max-width:80ch;opacity:.92}
  </div>
 </section>
 
+<nav class="tabs" aria-label="Sections"><a href="#finder" data-s="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Today</a><a href="#map" data-s="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Map</a><a href="#cal" data-s="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</a><a href="#all" data-s="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Markets</a></nav>
 <footer class="band">
  <div class="wrap">
   <p id="srcnote"></p>
@@ -223,7 +241,7 @@ const url=u=>/^https?:\/\//.test(u||'')?esc(u):'';
 const today=new Date();today.setHours(0,0,0,0);
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const same=(a,b)=>a.getTime()===b.getTime();
-const st={date:new Date(today),sts:new Set(['DC','MD','VA']),q:'',yr:false,snap:false,hide:false,ym:[today.getFullYear(),today.getMonth()],sel:null,me:null};
+const st={date:new Date(today),sts:new Set(['DC','MD','VA']),q:'',yr:false,snap:false,hide:false,ym:[today.getFullYear(),today.getMonth()],sel:null,me:null,more:false};
 try{const s=JSON.parse(localStorage.getItem('dmvfm')||'{}');if(Array.isArray(s.sts)&&s.sts.length)st.sts=new Set(s.sts);st.yr=!!s.yr;st.snap=!!s.snap;st.hide=!!s.hide}catch(e){}
 const save=()=>{try{localStorage.setItem('dmvfm',JSON.stringify({sts:[...st.sts],yr:st.yr,snap:st.snap,hide:st.hide}))}catch(e){}};
 
@@ -293,7 +311,6 @@ function select(id,fly){
  st.sel=id;const m=M[id];
  if(fly){map.flyTo([m.lat,m.lng],Math.max(map.getZoom(),12),{duration:.6});setTimeout(()=>mk[id].openPopup(),650)}
  paintSel();
- const el=document.querySelector('.it[data-id="'+id+'"]');if(el)el.scrollIntoView({block:'nearest'});
 }
 function paintSel(){
  mk.forEach((c,i)=>{const e=c.getElement();if(e)e.classList.toggle('sel',i===st.sel);if(i===st.sel)c.bringToFront()});
@@ -319,7 +336,9 @@ function list(){
  const n=new Set(rows.map(r=>r.m.id)).size;
  $('#dtitle').textContent=(same(d,today)?'Today, ':'')+DAYL[d.getDay()]+' '+MONL[d.getMonth()]+' '+d.getDate();
  $('#dsub').textContent=n?n+(n===1?' market':' markets')+' open'+(st.sts.size<3||st.q||st.yr||st.snap?' with your filters':'')+(st.me?', nearest first':''):'No markets open';
- $('#list').innerHTML=rows.length?rows.map(({m,s})=>'<button class="it" data-id="'+m.id+'"><time>'+esc(span(s))+'</time><span><b>'+esc(m.name)+'</b><small>'+esc(m.area)+'</small>'+(st.me?' <small class="mi">· '+mi(m)+' mi</small>':'')+'<br>'+
+ const LIM=6,show=st.more?rows:rows.slice(0,LIM);
+ $('#more').hidden=rows.length<=LIM;$('#more').textContent=st.more?'Show fewer':'Show all '+rows.length;
+ $('#list').innerHTML=rows.length?show.map(({m,s})=>'<button class="it" data-id="'+m.id+'"><time>'+esc(span(s))+'</time><span><b>'+esc(m.name)+'</b><small>'+esc(m.area)+'</small>'+(st.me?' <small class="mi">· '+mi(m)+' mi</small>':'')+'<br>'+
   (m.yearRound?'<span class="tag">Year-round</span>':'')+(m.snap?'<span class="tag">SNAP</span>':'')+'</span></button>').join('')
   :'<div class="empty">Nothing in your filters is open this day. Most seasonal markets close between late October and Thanksgiving; Saturdays and Sundays have the most year-round markets. Try another day above or in the calendar.</div>';
  paintSel();
@@ -349,16 +368,24 @@ function tl(){
  }
  $('#tl').innerHTML=ms.length?h:'<p class="empty">No markets match your filters.</p>';
 }
-function all(){week();markers();list();cal();tl()}
+function all(){week();markers();list();cal();tl();fcount()}
 function setDate(d){st.date=d;st.ym=[d.getFullYear(),d.getMonth()];if(st.sel!=null&&mk[st.sel].isPopupOpen())mk[st.sel].setPopupContent(pop(M[st.sel]));all()}
 
 /* events */
 $('#week').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDate(new Date(+b.dataset.t))});
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDate(new Date(+b.dataset.t));$('#finder').scrollIntoView({behavior:'smooth'})}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setDate(new Date(+b.dataset.t));$('#finder').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}});
 $('#prev').addEventListener('click',()=>{let[y,m]=st.ym;m--;if(m<0){m=11;y--}st.ym=[y,m];cal()});
 $('#next').addEventListener('click',()=>{let[y,m]=st.ym;m++;if(m>11){m=0;y++}st.ym=[y,m];cal()});
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b)select(+b.dataset.id,true)});
-$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){$('#finder').scrollIntoView({behavior:'smooth'});select(+b.dataset.id,true)}});
+const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.it');if(b){$('#map').scrollIntoView({behavior:calm(),block:'center'});select(+b.dataset.id,true)}});
+$('#more').addEventListener('click',()=>{st.more=!st.more;list()});
+$('#ftog').addEventListener('click',()=>{const o=$('#ftog').getAttribute('aria-expanded')!=='true';$('#ftog').setAttribute('aria-expanded',o);$('#filters').hidden=!o;if(o)$('#q').focus({preventScroll:true})});
+const fcount=()=>{const n=(st.sts.size<3)+!!st.q+st.yr+st.snap+st.hide;$('#fcount').hidden=!n;$('#fcount').textContent=n};
+/* mobile tab bar: mark the section in view */
+const tabs=[...document.querySelectorAll('.tabs a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['finder','map','cal','all'].forEach(id=>io.observe(document.getElementById(id)));
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b){$('#map').scrollIntoView({behavior:calm(),block:'center'});select(+b.dataset.id,true)}});
 const sb=[...document.querySelectorAll('#states button')];
 const paintStates=()=>sb.forEach(b=>b.setAttribute('aria-pressed',st.sts.has(b.dataset.s)));
 sb.forEach(b=>b.addEventListener('click',()=>{const s=b.dataset.s;if(st.sts.has(s)&&st.sts.size>1)st.sts.delete(s);else st.sts.add(s);paintStates();save();all()}));
