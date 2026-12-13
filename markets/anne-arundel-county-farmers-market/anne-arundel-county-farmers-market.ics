@@ -1,0 +1,57 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Anne Arundel County Farmers' Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:anne-arundel-county-farmers-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261213T090000
+DTEND;TZID=America/New_York:20261213T120000
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Anne Arundel County Farmers' Market
+LOCATION:Riva Rd & Harry S Truman Pkwy\, Annapolis\, MD 21401
+GEO:38.975;-76.5512
+URL:https://dmvfarmersmarkets.com/markets/anne-arundel-county-farmers-mark
+ et/
+DESCRIPTION:Sundays 9am–12pm (year-round). Holiday closures and weather 
+ cancellations aren't included\; check https://marylandsbest.maryland.gov/
+ producers/anne-arundel-county-farmers-market/ before you go. https://dmvf
+ armersmarkets.com/markets/anne-arundel-county-farmers-market/
+END:VEVENT
+BEGIN:VEVENT
+UID:anne-arundel-county-farmers-market-1@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261212T070000
+DTEND;TZID=America/New_York:20261212T120000
+RRULE:FREQ=WEEKLY;BYDAY=SA;UNTIL=20270101T045959Z
+SUMMARY:Anne Arundel County Farmers' Market
+LOCATION:Riva Rd & Harry S Truman Pkwy\, Annapolis\, MD 21401
+GEO:38.975;-76.5512
+URL:https://dmvfarmersmarkets.com/markets/anne-arundel-county-farmers-mark
+ et/
+DESCRIPTION:Saturdays 7am–12pm (Apr 4–Dec 31). Holiday closures and we
+ ather cancellations aren't included\; check https://marylandsbest.marylan
+ d.gov/producers/anne-arundel-county-farmers-market/ before you go. https:
+ //dmvfarmersmarkets.com/markets/anne-arundel-county-farmers-market/
+END:VEVENT
+END:VCALENDAR

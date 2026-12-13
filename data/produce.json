@@ -1,0 +1,67 @@
+{
+  "note": "Typical months at Maryland and Virginia farm markets. Weather moves things by a couple of weeks, and greenhouses and cold storage stretch some seasons.",
+  "groups": [
+    {
+      "name": "Fruit",
+      "items": [
+        { "name": "Strawberries", "months": [5, 6] },
+        { "name": "Cherries", "months": [6, 7] },
+        { "name": "Blueberries", "months": [6, 7, 8] },
+        { "name": "Raspberries", "months": [6, 7, 9, 10] },
+        { "name": "Blackberries", "months": [7, 8] },
+        { "name": "Peaches", "months": [6, 7, 8, 9] },
+        { "name": "Nectarines", "months": [7, 8, 9] },
+        { "name": "Plums", "months": [7, 8, 9] },
+        { "name": "Melons", "months": [7, 8, 9] },
+        { "name": "Grapes", "months": [8, 9, 10] },
+        { "name": "Pears", "months": [8, 9, 10] },
+        { "name": "Apples", "months": [8, 9, 10, 11, 12], "stored": [1, 2, 3] }
+      ]
+    },
+    {
+      "name": "Vegetables",
+      "items": [
+        { "name": "Asparagus", "months": [4, 5, 6] },
+        { "name": "Rhubarb", "months": [4, 5, 6] },
+        { "name": "Spring onions", "months": [4, 5, 6] },
+        { "name": "Radishes", "months": [4, 5, 6, 9, 10] },
+        { "name": "Peas", "months": [5, 6] },
+        { "name": "Lettuce", "months": [4, 5, 6, 9, 10, 11] },
+        { "name": "Spinach", "months": [3, 4, 5, 9, 10, 11] },
+        { "name": "Kale and collards", "months": [3, 4, 5, 6, 9, 10, 11, 12] },
+        { "name": "Broccoli", "months": [5, 6, 9, 10, 11] },
+        { "name": "Cabbage", "months": [6, 7, 8, 9, 10, 11] },
+        { "name": "Carrots", "months": [6, 7, 8, 9, 10, 11] },
+        { "name": "Beets", "months": [6, 7, 8, 9, 10, 11] },
+        { "name": "Zucchini and summer squash", "months": [6, 7, 8, 9] },
+        { "name": "Cucumbers", "months": [6, 7, 8, 9] },
+        { "name": "Green beans", "months": [6, 7, 8, 9] },
+        { "name": "Garlic", "months": [6, 7, 8], "stored": [9, 10, 11] },
+        { "name": "Tomatoes", "months": [7, 8, 9, 10] },
+        { "name": "Sweet corn", "months": [7, 8, 9] },
+        { "name": "Peppers", "months": [7, 8, 9, 10] },
+        { "name": "Eggplant", "months": [7, 8, 9] },
+        { "name": "Okra", "months": [7, 8, 9] },
+        { "name": "Potatoes", "months": [7, 8, 9, 10, 11], "stored": [12, 1, 2, 3] },
+        { "name": "Onions", "months": [7, 8, 9, 10], "stored": [11, 12, 1, 2] },
+        { "name": "Winter squash", "months": [9, 10, 11], "stored": [12, 1, 2] },
+        { "name": "Pumpkins", "months": [9, 10] },
+        { "name": "Sweet potatoes", "months": [9, 10, 11], "stored": [12, 1, 2, 3] },
+        { "name": "Cauliflower", "months": [9, 10, 11] },
+        { "name": "Brussels sprouts", "months": [10, 11, 12] },
+        { "name": "Turnips", "months": [10, 11, 12] }
+      ]
+    },
+    {
+      "name": "All year",
+      "items": [
+        { "name": "Eggs", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "name": "Meat and poultry", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "name": "Cheese and dairy", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "name": "Mushrooms", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "name": "Honey", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+        { "name": "Bread and baked goods", "months": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+      ]
+    }
+  ]
+}

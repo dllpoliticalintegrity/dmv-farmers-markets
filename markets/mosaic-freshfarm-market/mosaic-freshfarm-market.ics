@@ -1,0 +1,55 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//DMV farmers markets//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mosaic FRESHFARM Market
+X-WR-TIMEZONE:America/New_York
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mosaic-freshfarm-market-0@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20270103T100000
+DTEND;TZID=America/New_York:20270103T140000
+RRULE:FREQ=WEEKLY;BYDAY=SU;BYMONTH=1,2,3
+SUMMARY:Mosaic FRESHFARM Market
+LOCATION:2920 District Ave\, Fairfax\, VA 22031
+GEO:38.8714;-77.2304
+URL:https://dmvfarmersmarkets.com/markets/mosaic-freshfarm-market/
+DESCRIPTION:Sundays 10am–2pm (Jan 1–Mar 31). Holiday closures and weat
+ her cancellations aren't included\; check https://www.freshfarm.org/marke
+ ts/mosaic before you go. https://dmvfarmersmarkets.com/markets/mosaic-fre
+ shfarm-market/
+END:VEVENT
+BEGIN:VEVENT
+UID:mosaic-freshfarm-market-1@dmvfarmersmarkets.com
+DTSTAMP:20261212T000000Z
+DTSTART;TZID=America/New_York:20261213T090000
+DTEND;TZID=America/New_York:20261213T140000
+RRULE:FREQ=WEEKLY;BYDAY=SU;BYMONTH=4,5,6,7,8,9,10,11,12
+SUMMARY:Mosaic FRESHFARM Market
+LOCATION:2920 District Ave\, Fairfax\, VA 22031
+GEO:38.8714;-77.2304
+URL:https://dmvfarmersmarkets.com/markets/mosaic-freshfarm-market/
+DESCRIPTION:Sundays 9am–2pm (Apr 1–Dec 31). Holiday closures and weath
+ er cancellations aren't included\; check https://www.freshfarm.org/market
+ s/mosaic before you go. https://dmvfarmersmarkets.com/markets/mosaic-fres
+ hfarm-market/
+END:VEVENT
+END:VCALENDAR
