@@ -68,4 +68,4 @@ node scripts/og-image.js
 
 The script uses Playwright if it is installed, and otherwise Google Chrome in headless mode (set `CHROME` to point at another Chrome or Chromium).
 
-This needs Playwright with Chromium. Social sites cache previews: to refresh one, use Facebook's Sharing Debugger or LinkedIn's Post Inspector.
+Social sites cache previews: to refresh one, use Facebook's Sharing Debugger or LinkedIn's Post Inspector.
