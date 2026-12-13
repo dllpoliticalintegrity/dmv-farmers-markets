@@ -66,4 +66,6 @@ The site is live at https://dmvfarmersmarkets.com/ on Cloudflare, which serves t
 node scripts/og-image.js
 ```
 
-This needs Playwright with Chromium. Social sites cache previews: to refresh one, use Facebook's Sharing Debugger or LinkedIn's Post Inspector.
+The script uses Playwright if it is installed, and otherwise Google Chrome in headless mode (set `CHROME` to point at another Chrome or Chromium).
+
+Social sites cache previews: to refresh one, use Facebook's Sharing Debugger or LinkedIn's Post Inspector.
